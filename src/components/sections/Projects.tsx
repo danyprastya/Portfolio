@@ -111,11 +111,11 @@ const Projects = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-10"
         >
-          <h2 className="heading-lg mb-4 gradient-text-static">
+          <h2 className="heading-lg mb-4 text-foreground">
             Featured Projects
           </h2>
           <p className="body-lg max-w-3xl mx-auto">
-            A curated selection of projects. Click to expand for details.
+            A selection of things I have shipped. Click to expand for details.
           </p>
         </motion.div>
 
@@ -173,7 +173,7 @@ const Projects = () => {
             animate="visible"
             exit="hidden"
             className={cn(
-              "grid gap-2 sm:gap-3 md:gap-4 lg:gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 p-3 sm:p-4 lg:p-6 justify-items-center",
+              "grid gap-4 lg:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 p-3 sm:p-4 lg:p-6 justify-items-center",
             )}
           >
             {filteredProjects.length > 0 ? (
@@ -186,7 +186,6 @@ const Projects = () => {
                   <ExpandableProjectCard
                     key={project.id}
                     project={project}
-                    className="hover-lift glow-on-hover"
                   />
                 </motion.div>
               ))

@@ -6,9 +6,9 @@ import MobileNavigation from "@/components/navigation/MobileNavigation";
 import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
-  title: "Dany Prastya — Web Developer & AI Automation",
+  title: "Dany Prastya — Software Engineer",
   description:
-    "Web developer building fast, functional sites and AI-powered automation workflows. 10+ shipped projects. Based in Indonesia, working worldwide.",
+    "Software Engineer based in Indonesia. I build web systems, APIs, and tools that run reliably — from database to deployed.",
   keywords: [
     "Web Developer",
     "AI Automation",
@@ -85,13 +85,13 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${plusJakarta.variable} antialiased`}>
         <div
-          className={`${inter.className} min-h-screen w-full relative bg-black`}
+          className={`${inter.className} min-h-screen w-full relative bg-background`}
         >
           <div
             className="fixed inset-0 z-0"
             style={{
               background:
-                "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(120, 180, 255, 0.25), transparent 70%), #000000",
+                "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(100, 140, 200, 0.12), transparent 70%), hsl(228 25% 7%)",
             }}
           />
           <DockNavigation />

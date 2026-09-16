@@ -1,150 +1,134 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Globe, Bot, Wrench, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const services = [
   {
-    icon: Globe,
+    number: "01",
     title: "Web Development",
     description:
-      "Custom web apps that load fast, look sharp on every device, and grow with your user base. From landing pages to full dashboards.",
+      "Custom web apps that load fast and look right on every device. From landing pages to full dashboards with auth, data, and admin panels.",
     deliverables: [
       "Responsive websites",
       "Admin dashboards",
       "E-commerce stores",
       "Company profiles",
     ],
-    startingAt: "Get a Quote",
   },
   {
-    icon: Bot,
+    number: "02",
     title: "AI Automation",
     description:
-      "Automate repetitive work with AI workflows. Connect your tools, process data automatically, and free up your team's time.",
+      "Automate the repetitive parts of your workflow. Connect your tools, process data automatically, and free up time for the work that actually matters.",
     deliverables: [
       "n8n workflow automation",
       "AI-powered data processing",
       "Chatbot integrations",
       "OCR & document parsing",
     ],
-    startingAt: "Get a Quote",
   },
   {
-    icon: Wrench,
+    number: "03",
     title: "Maintenance & Support",
     description:
-      "Keep your site running smoothly. Bug fixes, performance optimization, and feature updates — so you can focus on your business.",
+      "Keep existing software running properly. Bug fixes, performance audits, and feature additions — without you having to manage it yourself.",
     deliverables: [
       "Bug fixes & patches",
       "Performance audits",
       "Feature additions",
       "Hosting & deployment",
     ],
-    startingAt: "Get a Quote",
   },
 ];
 
-// What I don't do — qualifies leads
-const dontDo = [
-  "WordPress themes or plugins",
-  "Print design or branding",
-  "Native iOS/Android apps",
-];
-
 export default function Services() {
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="text-center mb-12"
-      >
-        <h2 className="heading-lg mb-4">
-          What I Can <span className="gradient-text">Build For You</span>
-        </h2>
-        <p className="body-lg max-w-2xl mx-auto text-muted-foreground">
-          Focused on three things I do well. If your project fits, we should
-          talk.
-        </p>
-      </motion.div>
+    <section id="services" className="section-padding">
+      <div className="container-custom max-w-5xl">
 
-      {/* Service Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-        {services.map((service, index) => (
-          <motion.div
-            key={service.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1, duration: 0.5 }}
-            className="card-base p-6 group hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1 transition-all duration-300 flex flex-col"
-          >
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-              <service.icon className="w-6 h-6 text-primary" />
-            </div>
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-14"
+        >
+          <h2 className="heading-lg text-foreground">What I build</h2>
+          <p className="body-base mt-2 max-w-lg">
+            Three things I do well. If your project fits, reach out.
+          </p>
+        </motion.div>
 
-            <h3 className="text-lg font-semibold text-foreground mb-2">
-              {service.title}
-            </h3>
-            <p className="text-sm text-muted-foreground mb-4 flex-1">
-              {service.description}
-            </p>
-
-            <div className="space-y-2 mb-4">
-              {service.deliverables.map((item) => (
-                <div key={item} className="flex items-center gap-2 text-sm">
-                  <ArrowRight className="w-3 h-3 text-primary flex-shrink-0" />
-                  <span className="text-muted-foreground">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-auto pt-4 border-t border-border/30">
-              <button
-                onClick={() =>
-                  document
-                    .getElementById("contact")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-                className="text-sm font-medium text-primary hover:text-primary/80 transition-colors flex items-center gap-1 group/btn"
-              >
-                {service.startingAt}
-                <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
-              </button>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* What I Don't Do */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-        className="max-w-2xl mx-auto text-center"
-      >
-        <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-4">
-          What I don&apos;t do
-        </h3>
-        <div className="flex flex-wrap justify-center gap-3">
-          {dontDo.map((item) => (
-            <span
-              key={item}
-              className="px-3 py-1.5 text-xs rounded-full bg-secondary/50 text-muted-foreground border border-border/30"
+        {/* Numbered list — mobile-first */}
+        <div className="space-y-12 sm:space-y-14">
+          {services.map((service, index) => (
+            <motion.div
+              key={service.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
+              className="flex gap-6 sm:gap-10 group"
             >
-              {item}
-            </span>
+              {/* Number */}
+              <span className="text-5xl sm:text-6xl font-bold text-primary/20 leading-none flex-shrink-0 select-none tabular-nums mt-1">
+                {service.number}
+              </span>
+
+              {/* Content */}
+              <div className="flex-1 space-y-4">
+                <h3 className="text-xl sm:text-2xl font-semibold text-foreground">
+                  {service.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-prose">
+                  {service.description}
+                </p>
+
+                {/* Deliverables as inline tags */}
+                <div className="flex flex-wrap gap-2">
+                  {service.deliverables.map((item) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1 text-xs rounded-full bg-secondary/60 text-secondary-foreground border border-border/40"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                <button
+                  onClick={scrollToContact}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+                >
+                  Get a quote
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </div>
+            </motion.div>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground mt-4">
-          Not seeing what you need? Reach out anyway — I might know someone who
-          can help.
-        </p>
-      </motion.div>
-    </div>
+
+        {/* Divider */}
+        <div className="mt-16 pt-10 border-t border-border/30">
+          <p className="text-sm text-muted-foreground">
+            Not seeing what you need?{" "}
+            <button
+              onClick={scrollToContact}
+              className="text-foreground underline underline-offset-2 hover:text-primary transition-colors"
+            >
+              Reach out anyway
+            </button>{" "}
+            — I might know someone who can help.
+          </p>
+        </div>
+
+      </div>
+    </section>
   );
 }

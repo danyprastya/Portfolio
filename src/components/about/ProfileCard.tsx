@@ -17,10 +17,10 @@ export function ProfileCard({ profile }: ProfileCardProps) {
     <div className="pt-2 relative">
       <div className="grid grid-flow-col justify-center items-center grid-rows-3 gap-4">
         <div className="row-span-3 justify-center items-center flex relative w-full h-full">
-          <div className="relative w-[130px] h-[170px] sm:w-[150px] sm:h-[200px] rounded-2xl overflow-hidden ring-2 ring-border/40 ring-offset-2 ring-offset-background flex-shrink-0">
+          <div className="relative w-[150px] h-[200px] sm:w-[170px] sm:h-[230px] rounded-2xl overflow-hidden ring-2 ring-border/40 ring-offset-2 ring-offset-background flex-shrink-0">
             <Image
               src={profile.imageUrl}
-              alt="Dany Prastya — Web Developer"
+              alt="Dany Prastya — Software Engineer"
               fill
               className="object-cover"
               style={{ objectPosition: "center 20%" }}

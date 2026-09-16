@@ -325,63 +325,17 @@ export default function Contact() {
 
       <div className="w-full max-w-4xl mx-auto">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <motion.div
-            initial={{ scale: 0, rotate: -180 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ delay: 0.1, type: "spring", stiffness: 200 }}
-            className="inline-flex items-center justify-center w-20 h-20 mb-8 relative"
-          >
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-full"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            />
-            <Mail className="w-10 h-10 text-blue-600 dark:text-blue-400 relative z-10" />
-            <motion.div
-              className="absolute inset-0 border border-blue-500/20 rounded-full"
-              animate={{ scale: [1, 1.1, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            />
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="text-4xl lg:text-6xl font-light tracking-tight mb-6 text-zinc-900 dark:text-zinc-100"
-          >
-            Start Your{" "}
-            <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-clip-text text-transparent font-medium">
-              Project
-            </span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-            className="text-xl font-light text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed"
-          >
-            Tell me what you need. I&apos;ll get back with a plan and a quote
-            — no strings attached.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.35, duration: 0.4 }}
-            className="flex items-center justify-center gap-2 mt-4 text-sm text-zinc-500 dark:text-zinc-400"
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Usually respond within 48 hours · UTC+7
-          </motion.div>
-        </motion.div>
+        <div className="mb-12 text-left sm:text-center">
+          <h2 className="heading-lg text-foreground">Get in touch</h2>
+          <p className="body-base mt-2 max-w-xl sm:mx-auto">
+            Usually reply within a day. Fill this in and I&apos;ll follow up
+            with a few questions to scope things properly.
+          </p>
+          <div className="flex items-center sm:justify-center gap-2 mt-3 text-sm text-muted-foreground">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
+            Available for new projects · UTC+7
+          </div>
+        </div>
 
         {/* Contact Form */}
         <motion.div

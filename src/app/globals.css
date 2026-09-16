@@ -4,28 +4,28 @@
 
 @layer base {
   :root {
-    /* Style: Soft UI Evolution + Cyberpunk Dark Mode (Portfolio/Personal Palette) */
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
-    --card: 240 6% 10%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 6% 10%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 221 83% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 5% 26%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 5% 16%;
-    --muted-foreground: 240 5% 65%;
-    --accent: 199 89% 48%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62% 30%;
+    /* Graphite Bloom — calm slate-blue, no purple, no metallic */
+    --background: 228 25% 7%;        /* dark charcoal */
+    --foreground: 220 15% 93%;       /* cold off-white */
+    --card: 226 22% 11%;             /* card surface */
+    --card-foreground: 220 15% 93%;
+    --popover: 226 22% 11%;
+    --popover-foreground: 220 15% 93%;
+    --primary: 222 35% 40%;          /* calm slate-blue, no purple */
+    --primary-foreground: 220 15% 96%;
+    --secondary: 224 18% 18%;        /* slightly lighter surface */
+    --secondary-foreground: 220 12% 80%;
+    --muted: 225 20% 15%;
+    --muted-foreground: 220 12% 55%;
+    --accent: 224 30% 55%;           /* soft periwinkle accent */
+    --accent-foreground: 220 15% 96%;
+    --destructive: 0 62% 38%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 6% 15%;
-    --input: 240 6% 15%;
-    --ring: 221 83% 53%;
+    --border: 223 20% 17%;
+    --input: 223 20% 17%;
+    --ring: 222 35% 40%;
     --radius: 0.75rem;
-    
+
     /* Enhanced spacing system */
     --spacing-xs: 0.5rem;
     --spacing-sm: 1rem;
@@ -33,12 +33,12 @@
     --spacing-lg: 2rem;
     --spacing-xl: 3rem;
     --spacing-2xl: 4rem;
-    
+
     /* Animation durations */
     --duration-fast: 150ms;
     --duration-normal: 300ms;
     --duration-slow: 500ms;
-    
+
     /* Chart colors for compatibility */
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
@@ -90,40 +90,23 @@
 }
 
 @layer components {
-  /* Soft UI Evolution + Glassmorphism */
+  /* Glassmorphism — updated for Graphite Bloom */
   .glass {
-    @apply backdrop-blur-xl bg-card/40 border border-white/5;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    @apply backdrop-blur-md bg-card/60 border border-border/40;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
   }
-  
+
   .glass-subtle {
     @apply backdrop-blur-md bg-background/50 border border-white/5;
   }
-  
-  /* Cyberpunk HUD / Terminal gradient accents */
+
+  /* Gradient text — plain solid primary, no pulse, no gradient */
   .gradient-text {
-    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-pulse;
-    background-size: 200% 100%;
+    @apply text-primary;
   }
-  
+
   .gradient-text-static {
-    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
-  }
-  
-  /* HUD Scanline Effect / Glitch Overlay potential */
-  .hud-scanlines::before {
-    content: " ";
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-    z-index: 10;
-    background-size: 100% 2px, 3px 100%;
-    pointer-events: none;
-    opacity: 0.15;
+    @apply text-primary;
   }
 
   /* Floating animation with stagger */
@@ -156,20 +139,11 @@
     transform: translateY(-2px);
   }
   
-  /* Enhanced button styles */
+  /* Button styles — solid, no shimmer */
   .btn-primary {
-    @apply relative bg-primary/20 border border-primary/50 text-white hover:bg-primary/30 px-6 py-3 rounded-xl font-medium transition-all duration-300 overflow-hidden shadow-[0_0_15px_rgba(37,99,235,0.2)];
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 rounded-xl font-medium transition-all duration-200;
   }
-  
-  .btn-primary::before {
-    content: '';
-    @apply absolute inset-0 bg-white/10 translate-x-[-100%] transition-transform duration-500;
-  }
-  
-  .btn-primary:hover::before {
-    @apply translate-x-[100%];
-  }
-  
+
   .btn-secondary {
     @apply relative bg-secondary/50 text-secondary-foreground hover:bg-secondary/70 px-6 py-3 rounded-lg font-medium transition-all duration-300 border border-border/50 backdrop-blur-sm;
   }

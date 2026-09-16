@@ -1,184 +1,134 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import {
-  Menu,
-  X,
-  Home,
-  User,
-  Layers,
-  Briefcase,
-  Mail,
-} from "lucide-react";
+import { Menu, X, Home, User, Layers, Briefcase, Mail } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-interface NavItem {
-  id: string;
-  label: string;
-  icon: React.ElementType;
-  href: string;
-}
-
-const navItems: NavItem[] = [
-  { id: "hero", label: "Home", icon: Home, href: "#" },
-  { id: "about", label: "About", icon: User, href: "#about" },
-  { id: "services", label: "Services", icon: Layers, href: "#services" },
-  { id: "projects", label: "Projects", icon: Briefcase, href: "#projects" },
-  { id: "contact", label: "Contact", icon: Mail, href: "#contact" },
+const navItems = [
+  { id: "hero", label: "Home", icon: Home },
+  { id: "about", label: "About", icon: User },
+  { id: "services", label: "Services", icon: Layers },
+  { id: "projects", label: "Projects", icon: Briefcase },
+  { id: "contact", label: "Contact", icon: Mail },
 ];
 
 const MobileNavigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Lock body scroll when menu is open
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [isOpen]);
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
     setIsOpen(false);
-  };
-
-  const toggleMenu = () => setIsOpen(!isOpen);
-
-  const menuItemVariants = {
-    hidden: {
-      scale: 0,
-      opacity: 0,
-      rotate: -180,
-    },
-    visible: (i: number) => ({
-      scale: 1,
-      opacity: 1,
-      rotate: 0,
-      transition: {
-        delay: i * 0.1,
-        duration: 0.3,
-        ease: "easeOut" as const,
-      },
-    }),
-    exit: (i: number) => ({
-      scale: 0,
-      opacity: 0,
-      rotate: 180,
-      transition: {
-        delay: (navItems.length - 1 - i) * 0.05,
-        duration: 0.2,
-      },
-    }),
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } as any;
-
-  const fabVariants = {
-    closed: { rotate: 0 },
-    open: { rotate: 45 },
+    setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    }, 300);
   };
 
   return (
-    // Changed from md:hidden to lg:hidden to show only on mobile and small tablets
-    <div className="lg:hidden fixed bottom-6 right-6 z-50">
-      {/* Background Overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/20 backdrop-blur-sm -z-10"
-            onClick={() => setIsOpen(false)}
-          />
+    // Show only on < lg (DockNavigation handles desktop)
+    <div className="lg:hidden">
+      {/* Sticky top bar */}
+      <div
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 transition-all duration-300",
+          scrolled
+            ? "bg-background/90 backdrop-blur-md border-b border-border/40"
+            : "bg-transparent"
         )}
-      </AnimatePresence>
-
-      {/* Menu Items */}
-      <AnimatePresence>
-        {isOpen && (
-          <div className="absolute bottom-20 right-0 flex flex-col-reverse gap-4">
-            {navItems.map((item, index) => (
-              <motion.button
-                key={item.id}
-                custom={index}
-                variants={menuItemVariants}
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                onClick={() => scrollToSection(item.id)}
-                className="flex items-center gap-3 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md text-gray-900 dark:text-gray-100 px-4 py-3 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 transition-colors group shadow-lg hover:shadow-xl"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <item.icon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                <span className="text-sm font-medium whitespace-nowrap">
-                  {item.label}
-                </span>
-              </motion.button>
-            ))}
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* FAB Button */}
-      <motion.button
-        variants={fabVariants}
-        animate={{
-          rotate: isOpen ? 45 : 0,
-          scale: 1,
-          opacity: 1,
-        }}
-        onClick={toggleMenu}
-        className="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow hover:bg-blue-700"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        initial={{ scale: 0, opacity: 0 }}
-        transition={{ delay: 0, duration: 0.3 }}
       >
-        <AnimatePresence mode="wait">
-          {isOpen ? (
-            <motion.div
-              key="close"
-              initial={{ rotate: 90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: -90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <X className="w-6 h-6" />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="menu"
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Menu className="w-6 h-6" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.button>
+        {/* Brand initials */}
+        <button
+          onClick={() => scrollToSection("hero")}
+          className="text-sm font-semibold text-foreground tracking-wide"
+          aria-label="Back to top"
+        >
+          DP <span className="text-muted-foreground font-normal text-xs">/ Software Engineer</span>
+        </button>
 
-      {/* Connection Lines Animation */}
+        {/* Hamburger */}
+        <button
+          onClick={() => setIsOpen(true)}
+          className="w-9 h-9 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
+          aria-label="Open menu"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+      </div>
+
+      {/* Slide-in overlay menu */}
       <AnimatePresence>
         {isOpen && (
-          <div className="absolute bottom-16 right-7 pointer-events-none">
-            {navItems.map((_, index) => (
-              <motion.div
-                key={index}
-                className="absolute w-px bg-blue-600/30 dark:bg-blue-400/30"
-                style={{
-                  height: (index + 1) * 60,
-                  bottom: 0,
-                }}
-                initial={{ scaleY: 0, opacity: 0 }}
-                animate={{ scaleY: 1, opacity: 1 }}
-                exit={{ scaleY: 0, opacity: 0 }}
-                transition={{
-                  delay: index * 0.1,
-                  duration: 0.3,
-                  ease: "easeOut",
-                }}
-              />
-            ))}
-          </div>
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+              onClick={() => setIsOpen(false)}
+            />
+
+            {/* Menu panel — slides in from right */}
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="fixed top-0 right-0 bottom-0 z-50 w-72 bg-card border-l border-border/40 flex flex-col"
+            >
+              {/* Menu header */}
+              <div className="flex items-center justify-between px-6 py-5 border-b border-border/30">
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Dany Prastya</p>
+                  <p className="text-xs text-muted-foreground">Software Engineer</p>
+                </div>
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
+                  aria-label="Close menu"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Nav links */}
+              <nav className="flex-1 px-4 py-6 space-y-1">
+                {navItems.map((item, i) => (
+                  <motion.button
+                    key={item.id}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05, duration: 0.25 }}
+                    onClick={() => scrollToSection(item.id)}
+                    className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
+                  >
+                    <item.icon className="w-4 h-4 flex-shrink-0" />
+                    {item.label}
+                  </motion.button>
+                ))}
+              </nav>
+
+              {/* Footer */}
+              <div className="px-6 py-5 border-t border-border/30">
+                <p className="text-xs text-muted-foreground">
+                  Available for new projects · UTC+7
+                </p>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </div>

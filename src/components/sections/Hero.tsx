@@ -5,7 +5,6 @@ import { motion } from "motion/react";
 import { ArrowRight, Download } from "lucide-react";
 import socialData from "@/data/social.json";
 
-// Counter component — isolated with ref to prevent re-renders
 const AnimatedCounter = ({
   end,
   suffix = "",
@@ -23,49 +22,31 @@ const AnimatedCounter = ({
 
   useEffect(() => {
     if (hasStartedRef.current) return;
-
     const startAnimation = () => {
       hasStartedRef.current = true;
       let startTimestamp: number | undefined;
-
       const step = (timestamp: number) => {
         if (!startTimestamp) startTimestamp = timestamp;
         const progress = Math.min((timestamp - startTimestamp) / duration, 1);
         const easeOutQuart = 1 - Math.pow(1 - progress, 4);
         setCount(Math.floor(easeOutQuart * end));
-
-        if (progress < 1) {
-          animationRef.current = requestAnimationFrame(step);
-        }
+        if (progress < 1) animationRef.current = requestAnimationFrame(step);
       };
-
       animationRef.current = requestAnimationFrame(step);
     };
-
     const timeoutId = setTimeout(startAnimation, startDelay);
-
     return () => {
       clearTimeout(timeoutId);
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
+      if (animationRef.current) cancelAnimationFrame(animationRef.current);
     };
   }, [duration, end, startDelay]);
 
-  return (
-    <span>
-      {count}
-      {suffix}
-    </span>
-  );
+  return <span>{count}{suffix}</span>;
 };
 
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -73,101 +54,18 @@ const Hero = () => {
       id="hero"
       className="relative flex items-center justify-center min-h-screen overflow-hidden"
     >
-      {/* Subtle background gradient — intentional, not distracting */}
+      {/* Ambient bg */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/3 left-1/4 w-[30rem] h-[30rem] rounded-full bg-primary/5 blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[25rem] h-[25rem] rounded-full bg-cyan-500/5 blur-[120px]" />
+        <div className="absolute top-1/3 left-1/4 w-[28rem] h-[28rem] rounded-full bg-primary/[0.06] blur-[140px]" />
+        <div className="absolute bottom-1/4 right-1/3 w-[22rem] h-[22rem] rounded-full bg-accent/[0.05] blur-[120px]" />
       </div>
 
-      {/* Main Content */}
-      <div className="relative z-10 container-custom section-padding text-center max-w-4xl mx-auto">
-        <div className="space-y-10">
+      <div className="relative z-10 container-custom section-padding text-center max-w-3xl mx-auto">
+        <div className="space-y-8">
 
-
-          {/* Headline */}
+          {/* Availability badge — first thing they see */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.5 }}
-            className="space-y-5"
-          >
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-semibold tracking-tight text-foreground leading-[1.1]">
-              I build websites
-              <br />
-              <span className="gradient-text">that work.</span>
-            </h1>
-
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed font-normal">
-              Fast web apps and AI automation that save you time and bring in
-              customers.
-            </p>
-          </motion.div>
-
-          {/* Stats — inline, lightweight */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-            className="flex flex-wrap justify-center gap-8 sm:gap-12 text-center"
-          >
-            {[
-              { end: 10, suffix: "+", label: "Projects shipped" },
-              { end: 2, suffix: "+", label: "Years building" },
-              { end: 15, suffix: "+", label: "Technologies" },
-              { end: 24, suffix: "h", label: "Avg. response time" },
-            ].map((stat, i) => (
-              <div key={stat.label} className="flex flex-col items-center">
-                <span className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums">
-                  <AnimatedCounter
-                    end={stat.end}
-                    suffix={stat.suffix}
-                    duration={2000}
-                    startDelay={400 + i * 100}
-                  />
-                </span>
-                <span className="text-xs sm:text-sm text-muted-foreground mt-1">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </motion.div>
-
-          {/* CTAs — clear hierarchy: 1 primary, 1 secondary, 1 ghost */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.4 }}
-            className="flex flex-col sm:flex-row gap-3 justify-center items-center"
-          >
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="btn-primary group inline-flex items-center gap-2 text-base"
-            >
-              Get a Free Quote
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </button>
-
-            <button
-              onClick={() => scrollToSection("projects")}
-              className="btn-secondary group inline-flex items-center gap-2 text-base"
-            >
-              See My Work
-            </button>
-
-            <a
-              href={socialData.personal.resume}
-              download
-              className="btn-ghost group inline-flex items-center gap-2 text-sm"
-            >
-              <Download className="w-4 h-4" />
-              Resume
-            </a>
-          </motion.div>
-        </div>
-        <div className="w-full mx-auto mt-5">
-          {/* Availability Badge — trust signal first */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
             className="flex justify-center"
@@ -180,6 +78,83 @@ const Hero = () => {
               {socialData.personal.availability}
             </div>
           </motion.div>
+
+          {/* Headline */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.5 }}
+            className="space-y-4"
+          >
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1]">
+              <span className="text-foreground">I build things</span>
+              <br />
+              <span className="text-primary">that stay built.</span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
+              Software Engineer based in Indonesia. I work on web systems, APIs,
+              and tools that run reliably — from database to deployed.
+            </p>
+          </motion.div>
+
+          {/* Stats — 2x2 on mobile, single row on sm+ */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-sm sm:max-w-none mx-auto"
+          >
+            {[
+              { end: 10, suffix: "+", label: "Projects shipped" },
+              { end: 2, suffix: "+", label: "Years building" },
+              { end: 15, suffix: "+", label: "Technologies" },
+              { end: 24, suffix: "h", label: "Avg. response" },
+            ].map((stat, i) => (
+              <div key={stat.label} className="flex flex-col items-center">
+                <span className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums">
+                  <AnimatedCounter end={stat.end} suffix={stat.suffix} duration={2000} startDelay={400 + i * 100} />
+                </span>
+                <span className="text-xs sm:text-sm text-muted-foreground mt-1 text-center leading-tight">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </motion.div>
+
+          {/* CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.4 }}
+            className="flex flex-col items-center gap-3"
+          >
+            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto justify-center">
+              <button
+                onClick={() => scrollToSection("projects")}
+                className="btn-primary group inline-flex items-center justify-center gap-2 w-full sm:w-auto text-base"
+              >
+                View my work
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </button>
+              <button
+                onClick={() => scrollToSection("contact")}
+                className="btn-secondary inline-flex items-center justify-center gap-2 w-full sm:w-auto text-base"
+              >
+                Get in touch
+              </button>
+            </div>
+
+            <a
+              href={socialData.personal.resume}
+              download
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              or download my CV
+            </a>
+          </motion.div>
+
         </div>
       </div>
 
@@ -196,24 +171,9 @@ const Hero = () => {
           aria-label="Scroll to about section"
         >
           <span className="text-xs">Scroll</span>
-          <motion.div
-            animate={{ y: [0, 4, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              className="text-current"
-            >
-              <path
-                d="M4 6L8 10L12 6"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+          <motion.div animate={{ y: [0, 4, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-current">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </motion.div>
         </button>
