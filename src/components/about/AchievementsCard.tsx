@@ -52,20 +52,23 @@ export function AchievementsCard({ achievements }: AchievementsCardProps) {
   }, [achievements.stats, hasAnimated]);
 
   return (
-    <div ref={containerRef} className="space-y-6 mt-4">
-      <div className="grid grid-cols-2 gap-4">
+    <div ref={containerRef}>
+      <div className="grid grid-cols-2 gap-3">
         {achievements.stats.map((stat, index) => (
           <motion.div
             key={stat.label}
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={hasAnimated ? { opacity: 1, scale: 1 } : {}}
-            transition={{ delay: index * 0.1, duration: 0.5 }}
-            className="text-center p-4 rounded-lg bg-white/50 dark:bg-black/20 backdrop-blur-sm"
+            transition={{ delay: index * 0.1, duration: 0.4 }}
+            className="text-center p-3 sm:p-4 rounded-xl bg-secondary/30 border border-border/30"
           >
-            <div className="text-2xl font-bold mb-1" style={{ color: stat.color }}>
+            <div
+              className="text-2xl font-bold tabular-nums mb-0.5"
+              style={{ color: stat.color }}
+            >
               {counters[index]}{stat.suffix ?? ""}
             </div>
-            <div className="text-xs text-neutral-600 dark:text-neutral-400 font-medium">
+            <div className="text-xs text-muted-foreground font-medium leading-tight">
               {stat.label}
             </div>
           </motion.div>

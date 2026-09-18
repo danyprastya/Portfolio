@@ -4,6 +4,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import * as SiIcons from "react-icons/si";
+import { cn } from "@/lib/utils";
 
 interface TechStackCardProps {
   techStack: Array<{
@@ -33,8 +34,8 @@ export function TechStackCard({ techStack }: TechStackCardProps) {
       : techStack.filter((g) => g.category === selectedCategory);
 
   return (
-    <div ref={containerRef} className="space-y-6 mt-4">
-      {/* Category filter */}
+    <div ref={containerRef} className="space-y-5">
+      {/* Category filter — scrollable on mobile */}
       <div className="flex flex-wrap gap-2">
         {categories.map((cat) => (
           <button
@@ -44,11 +45,12 @@ export function TechStackCard({ techStack }: TechStackCardProps) {
               e.preventDefault();
               setSelectedCategory(cat);
             }}
-            className={`px-4 py-1 rounded-lg border text-sm transition-colors ${
+            className={cn(
+              "px-3 py-1.5 rounded-lg border text-sm font-medium transition-colors",
               selectedCategory === cat
-                ? "bg-neutral-800 text-white dark:bg-neutral-200 dark:text-black"
-                : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300"
-            }`}
+                ? "bg-primary text-primary-foreground border-primary/50"
+                : "bg-secondary/50 text-secondary-foreground border-border/40 hover:bg-secondary/80"
+            )}
           >
             {cat}
           </button>
@@ -58,20 +60,22 @@ export function TechStackCard({ techStack }: TechStackCardProps) {
       {/* Items */}
       {filteredGroups.map((group, gIdx) => (
         <div key={group.category + gIdx}>
-          <h3 className="text-base font-semibold mb-3">{group.category}</h3>
-          <div className="flex flex-row flex-wrap gap-3 w-full">
+          <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
+            {group.category}
+          </h3>
+          <div className="flex flex-row flex-wrap gap-2">
             {group.items.map((tech, idx) => {
               const IconComp = (SiIcons as any)[tech.icon];
               return (
                 <motion.div
                   key={tech.title + idx}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.05 }}
-                  className="flex flex-row items-center gap-2 px-4 py-1 rounded-lg border"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={hasAnimated ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: idx * 0.04 }}
+                  className="flex flex-row items-center gap-2 px-3 py-1.5 rounded-lg border border-border/40 bg-secondary/30 text-sm text-secondary-foreground"
                 >
-                  {IconComp && <IconComp className="size-6" />}
-                  <span className="text-sm">{tech.title}</span>
+                  {IconComp && <IconComp className="w-4 h-4 flex-shrink-0" />}
+                  <span className="whitespace-nowrap">{tech.title}</span>
                 </motion.div>
               );
             })}

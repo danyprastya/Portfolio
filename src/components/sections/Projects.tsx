@@ -103,7 +103,7 @@ const Projects = () => {
   };
 
   return (
-    <div className="section-padding">
+    <section id="projects" className="section-padding">
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -172,21 +172,12 @@ const Projects = () => {
             initial="hidden"
             animate="visible"
             exit="hidden"
-            className={cn(
-              "grid gap-4 lg:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 p-3 sm:p-4 lg:p-6 justify-items-center",
-            )}
+            className="grid gap-4 lg:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
           >
             {filteredProjects.length > 0 ? (
               filteredProjects.map((project) => (
-                <motion.div
-                  key={project.id}
-                  variants={itemVariants}
-                  className="flex justify-center"
-                >
-                  <ExpandableProjectCard
-                    key={project.id}
-                    project={project}
-                  />
+                <motion.div key={project.id} variants={itemVariants} className="w-full">
+                  <ExpandableProjectCard project={project} />
                 </motion.div>
               ))
             ) : (
@@ -204,7 +195,7 @@ const Projects = () => {
           </motion.div>
         </AnimatePresence>
       </div>
-    </div>
+    </section>
   );
 };
 

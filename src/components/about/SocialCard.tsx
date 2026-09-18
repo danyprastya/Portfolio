@@ -32,10 +32,10 @@ interface SocialCardProps {
 
 const statusColor = (status: string) => {
   switch (status) {
-    case "available": return "bg-green-500";
-    case "busy": return "bg-yellow-500";
+    case "available": return "bg-emerald-500";
+    case "busy": return "bg-amber-500";
     case "unavailable": return "bg-red-500";
-    default: return "bg-gray-500";
+    default: return "bg-muted-foreground";
   }
 };
 
@@ -51,56 +51,59 @@ export function SocialCard({ social }: SocialCardProps) {
   };
 
   return (
-    <div className="space-y-6 mt-4">
-      {/* Availability */}
-      <div className="flex items-center w-fit gap-3 p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/50">
-        <div className="relative">
-          <div className={`w-3 h-3 rounded-full ${statusColor(social.availability.status)}`} />
-          <div className={`absolute inset-0 w-3 h-3 rounded-full ${statusColor(social.availability.status)} animate-ping opacity-75`} />
+    <div className="space-y-5">
+      {/* Availability + location */}
+      <div className="flex flex-wrap items-center gap-4">
+        <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary/40 border border-border/30">
+          <div className="relative flex-shrink-0">
+            <div className={cn("w-2.5 h-2.5 rounded-full", statusColor(social.availability.status))} />
+            <div className={cn("absolute inset-0 w-2.5 h-2.5 rounded-full animate-ping opacity-60", statusColor(social.availability.status))} />
+          </div>
+          <span className="text-sm font-medium text-foreground">Open to work</span>
         </div>
-        <div className="text-sm">
-          <div className="font-medium text-neutral-900 dark:text-neutral-100">Open to work</div>
+
+        <div className="flex items-center gap-3 text-sm text-muted-foreground">
+          <span className="flex items-center gap-1">
+            <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
+            {social.availability.location}
+          </span>
+          <span className="flex items-center gap-1">
+            <Clock3 className="w-3.5 h-3.5 flex-shrink-0" />
+            {social.availability.timezone}
+          </span>
         </div>
       </div>
 
-      {/* Location & Timezone */}
-      <div className="flex items-center gap-4 text-sm text-neutral-600 dark:text-neutral-400">
-        <div className="flex items-center gap-1">
-          <MapPin className="w-4 h-4" />
-          {social.availability.location}
-        </div>
-        <div className="flex items-center gap-1">
-          <Clock3 className="w-4 h-4" />
-          {social.availability.timezone}
-        </div>
-      </div>
-
-      {/* CTAs */}
-      <div className="flex items-center justify-start gap-3">
+      {/* Contact buttons — all always visible, wrap on small screens */}
+      <div className="flex flex-wrap items-center gap-2">
+        {/* WhatsApp */}
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 onClick={handleWhatsApp}
+                aria-label="WhatsApp Chat"
                 className={cn(
-                  "w-12 h-12 p-0",
-                  "bg-neutral-100/80 dark:bg-neutral-800/80",
-                  "hover:bg-neutral-200/80 dark:hover:bg-green-400",
-                  "text-neutral-700 dark:text-neutral-300 dark:hover:text-white",
-                  "border border-neutral-200/60 dark:border-neutral-700/60",
-                  "backdrop-blur-sm transition-all duration-300 rounded-xl hover:scale-105"
+                  "w-12 h-12 p-0 flex-shrink-0",
+                  "bg-secondary/60 text-muted-foreground",
+                  "hover:bg-emerald-600 hover:text-white",
+                  "border border-border/40",
+                  "transition-colors duration-200 rounded-xl"
                 )}
               >
                 <Phone className="w-5 h-5" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="top" className="glass text-sm font-medium">
-              <p>WhatsApp Chat</p>
+            <TooltipContent side="top" className="text-sm">
+              WhatsApp
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
 
+        {/* Email */}
         <EmailDialog email={social.contacts.email} />
+
+        {/* GitHub + LinkedIn — always visible */}
         <EnhancedSocialButton />
       </div>
     </div>

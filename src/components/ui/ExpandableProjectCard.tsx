@@ -45,11 +45,11 @@ export function ExpandableProjectCard({
         <ExpandableTrigger>
           <ExpandableCard
             className={cn(
-              "w-full relative glass border border-border/20 shadow-lg rounded-lg sm:rounded-xl md:rounded-[2rem] overflow-hidden",
-              className, // merge additional classes
+              "w-full relative glass border border-border/20 shadow-lg rounded-xl overflow-hidden",
+              className,
             )}
-            collapsedSize={{ width: 350, height: 220 }}
-            expandedSize={{ width: 440, height: 380 }}
+            collapsedSize={{ width: "100%", height: 220 }}
+            expandedSize={{ width: "100%", height: 380 }}
             hoverToExpand={false}
           >
             {/* HEADER */}
