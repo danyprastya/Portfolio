@@ -6,16 +6,17 @@ import MobileNavigation from "@/components/navigation/MobileNavigation";
 import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
-  title: "Dany Prastya — Software Engineer",
+  title: "Dany Prastya | Software Engineer",
   description:
-    "Software Engineer based in Indonesia. I build web systems, APIs, and tools that run reliably — from database to deployed.",
+    "Software Engineer based in Indonesia. I write the backend, wire up the frontend, and ship it. No handoff needed.",
   keywords: [
+    "Software Engineer",
     "Web Developer",
     "AI Automation",
     "Next.js Developer",
     "React Developer",
     "n8n Automation",
-    "Freelance Web Developer",
+    "Freelance Developer",
     "TypeScript",
     "Dany Prastya",
   ],
@@ -32,9 +33,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Dany Prastya — Web Developer & AI Automation",
+    title: "Dany Prastya | Software Engineer",
     description:
-      "Web developer building fast, functional sites and AI-powered automation workflows. 10+ shipped projects.",
+      "Software Engineer building web systems, APIs, and AI-powered automation. 10+ shipped projects.",
     url: "https://danyportofolio.vercel.app",
     siteName: "Dany Prastya",
     locale: "en_US",
@@ -44,15 +45,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Dany Prastya — Web Developer & AI Automation",
+        alt: "Dany Prastya | Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dany Prastya — Web Developer & AI Automation",
+    title: "Dany Prastya | Software Engineer",
     description:
-      "Web developer building fast, functional sites and AI-powered automation workflows. 10+ shipped projects.",
+      "Software Engineer building web systems, APIs, and AI-powered automation. 10+ shipped projects.",
     images: ["/og-image.png"],
   },
   robots: {

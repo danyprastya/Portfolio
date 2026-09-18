@@ -32,7 +32,7 @@ const services = [
     number: "03",
     title: "Maintenance & Support",
     description:
-      "Keep existing software running properly. Bug fixes, performance audits, and feature additions — without you having to manage it yourself.",
+      "Keep existing software running properly. Bug fixes, performance audits, and feature additions. You don't have to manage it yourself.",
     deliverables: [
       "Bug fixes & patches",
       "Performance audits",
@@ -122,9 +122,9 @@ export default function Services() {
               onClick={scrollToContact}
               className="text-foreground underline underline-offset-2 hover:text-primary transition-colors"
             >
-              Reach out anyway
+              Reach out anyway.
             </button>{" "}
-            — I might know someone who can help.
+            I might know someone who can help.
           </p>
         </div>
 

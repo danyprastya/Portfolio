@@ -86,15 +86,15 @@ const Hero = () => {
             transition={{ delay: 0.1, duration: 0.5 }}
             className="space-y-4"
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.25]">
               <span className="text-foreground">I build things</span>
               <br />
               <span className="text-primary">that stay built.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-              Software Engineer based in Indonesia. I work on web systems, APIs,
-              and tools that run reliably — from database to deployed.
+              Software Engineer based in Indonesia. I write the backend, wire up
+              the frontend, and ship it. No handoff needed.
             </p>
           </motion.div>
 

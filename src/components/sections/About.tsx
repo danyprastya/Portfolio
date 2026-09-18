@@ -9,7 +9,6 @@ import { SocialCard } from "@/components/about/SocialCard";
 import { AchievementsCard } from "@/components/about/AchievementsCard";
 import { Github, Linkedin } from "lucide-react";
 
-// Data stays here — drives the sub-components
 const profileData = {
   imageUrl: "/profile_pic.png",
   title: "Hello, I'm Dany Prastya",
@@ -17,11 +16,11 @@ const profileData = {
     <>
       2+ years building <strong>production web apps</strong> and{" "}
       <strong>AI-powered automation</strong> for real businesses.
-      I handle the full stack — from database schema to deployment — so
+      I handle the full stack, from database schema to deployment, so
       the product actually ships and keeps running.
     </>
   ),
-  role: ["Software Engineer", "Full-Stack Developer"],
+  role: ["Full Stack Developer"],
 };
 
 const socialData = {
@@ -109,7 +108,7 @@ export default function About() {
             <SocialCard social={socialData} />
           </motion.div>
 
-          {/* Right: Tech Stack + Achievements + GitHub heatmap */}
+          {/* Right: Tech Stack + Achievements */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -119,10 +118,21 @@ export default function About() {
           >
             <TechStackCard techStack={techStackData} />
             <AchievementsCard achievements={achievementsData} />
-            <GitHubHeatmap />
           </motion.div>
 
         </div>
+
+        {/* GitHub heatmap -- full width below both columns */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-10"
+        >
+          <GitHubHeatmap />
+        </motion.div>
+
       </div>
     </section>
   );
