@@ -361,9 +361,9 @@ const ExpandableCard = React.forwardRef<HTMLDivElement, ExpandableCardProps>(
       animatedHeight,
     ]);
 
-    // ✅ Fix: biarkan dimensi non-animated mengikuti parent (100%)
+    // Use '100%' when no explicit width given so card fills its grid column
     const computedWidth: any =
-      expandDirection === "vertical" ? "100%" : smoothWidth;
+      expandDirection === "vertical" || !collapsedSize.width ? "100%" : smoothWidth;
     const computedHeight: any =
       expandDirection === "horizontal" ? "100%" : smoothHeight;
 

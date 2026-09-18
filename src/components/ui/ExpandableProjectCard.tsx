@@ -48,8 +48,8 @@ export function ExpandableProjectCard({
               "w-full relative glass border border-border/20 shadow-lg rounded-xl overflow-hidden",
               className,
             )}
-            collapsedSize={{ width: "100%", height: 220 }}
-            expandedSize={{ width: "100%", height: 380 }}
+            collapsedSize={{ height: 220 }}
+            expandedSize={{ height: 380 }}
             hoverToExpand={false}
           >
             {/* HEADER */}
