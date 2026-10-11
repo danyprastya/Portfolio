@@ -36,18 +36,18 @@ export const Toast = React.forwardRef<
       case "error":
         return <AlertCircle className="w-5 h-5 text-red-500" />;
       default:
-        return <AlertCircle className="w-5 h-5 text-blue-500" />;
+        return <AlertCircle className="w-5 h-5 text-primary" />;
     }
   };
 
   const getBorderColor = () => {
     switch (type) {
       case "success":
-        return "border-green-200 dark:border-green-800";
+        return "border-green-500/30";
       case "error":
-        return "border-red-200 dark:border-red-800";
+        return "border-red-500/30";
       default:
-        return "border-blue-200 dark:border-blue-800";
+        return "border-primary/30";
     }
   };
 

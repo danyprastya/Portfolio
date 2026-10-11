@@ -82,18 +82,14 @@ export default function RootLayout({
         <link rel="icon" href="/icons/favicon-32x32.png" sizes="32x32" type="image/png" />
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#2563eb" />
+        <meta name="theme-color" content="#111210" />
       </head>
       <body className={`${inter.variable} ${plusJakarta.variable} antialiased`}>
         <div
           className={`${inter.className} min-h-screen w-full relative bg-background`}
         >
           <div
-            className="fixed inset-0 z-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(100, 140, 200, 0.12), transparent 70%), hsl(228 25% 7%)",
-            }}
+            className="fixed inset-0 z-0 bg-background"
           />
           <DockNavigation />
           <MobileNavigation />

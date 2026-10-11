@@ -146,52 +146,52 @@ export default function EmailSendingStatus({
   const getStatusColor = () => {
     switch (status) {
       case "sending":
-        return "text-blue-500";
+        return "text-primary";
       case "success":
         return "text-emerald-500";
       case "error":
         return "text-red-500";
       default:
-        return "text-zinc-500";
+        return "text-muted-foreground";
     }
   };
 
   const getBackgroundColor = () => {
     switch (status) {
       case "sending":
-        return "hover:border-blue-500/20 dark:hover:border-blue-500/20";
+        return "hover:border-primary/20";
       case "success":
-        return "hover:border-emerald-500/20 dark:hover:border-emerald-500/20";
+        return "hover:border-emerald-500/20";
       case "error":
-        return "hover:border-red-500/20 dark:hover:border-red-500/20";
+        return "hover:border-red-500/20";
       default:
-        return "hover:border-zinc-500/20 dark:hover:border-zinc-500/20";
+        return "hover:border-border/40";
     }
   };
 
   const getGlowColor = () => {
     switch (status) {
       case "sending":
-        return "bg-blue-500/10 dark:bg-blue-500/5";
+        return "bg-primary/8";
       case "success":
-        return "bg-emerald-500/10 dark:bg-emerald-500/5";
+        return "bg-emerald-500/8";
       case "error":
-        return "bg-red-500/10 dark:bg-red-500/5";
+        return "bg-red-500/8";
       default:
-        return "bg-zinc-500/10 dark:bg-zinc-500/5";
+        return "bg-secondary/20";
     }
   };
 
   const getSpinnerColor = () => {
     switch (status) {
       case "sending":
-        return "rgb(59 130 246)";
+        return "hsl(145 18% 55%)"; /* sage */
       case "success":
         return "rgb(16 185 129)";
       case "error":
         return "rgb(239 68 68)";
       default:
-        return "rgb(113 113 122)";
+        return "hsl(90 6% 50%)";
     }
   };
 
@@ -199,7 +199,7 @@ export default function EmailSendingStatus({
     <TooltipProvider>
       <Card
         className={cn(
-          "w-full max-w-sm mx-auto p-6 h-[420px] flex flex-col bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800/60 backdrop-blur-sm shadow-[0_0_0_1px_rgba(0,0,0,0.03)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.03)] transition-all duration-500",
+          "w-full max-w-sm mx-auto p-6 h-[420px] flex flex-col bg-card border border-border/60 transition-all duration-500",
           getBackgroundColor()
         )}
       >
@@ -273,9 +273,7 @@ export default function EmailSendingStatus({
                         />
                         <div
                           className={cn(
-                            "relative z-10 bg-white dark:bg-zinc-900 rounded-full p-5",
-                            status === "sending" &&
-                              "shadow-[0_0_15px_rgba(59,130,246,0.1)]"
+                            "relative z-10 bg-card rounded-full p-5"
                           )}
                         >
                           <Send className={cn("h-10 w-10", getStatusColor())} />
@@ -299,7 +297,7 @@ export default function EmailSendingStatus({
                       }}
                       className="w-[100px] h-[100px] flex items-center justify-center"
                     >
-                      <div className="relative z-10 bg-white dark:bg-zinc-900 rounded-full p-5 border border-emerald-500">
+                      <div className="relative z-10 bg-card rounded-full p-5 border border-emerald-500">
                         <CheckCircle
                           className="h-10 w-10 text-emerald-500"
                           strokeWidth={3.5}
@@ -323,7 +321,7 @@ export default function EmailSendingStatus({
                       }}
                       className="w-[100px] h-[100px] flex items-center justify-center"
                     >
-                      <div className="relative z-10 bg-white dark:bg-zinc-900 rounded-full p-5 border border-red-500">
+                      <div className="relative z-10 bg-card rounded-full p-5 border border-red-500">
                         <XCircle
                           className="h-10 w-10 text-red-500"
                           strokeWidth={3.5}
@@ -350,7 +348,7 @@ export default function EmailSendingStatus({
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${status}-title`}
-                  className="text-lg tracking-tighter font-semibold uppercase text-zinc-900 dark:text-zinc-100"
+                  className="text-lg tracking-tighter font-semibold uppercase text-foreground"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
@@ -408,7 +406,7 @@ export default function EmailSendingStatus({
                     {/* From Section */}
                     <motion.div
                       className={cn(
-                        "w-full bg-zinc-50 dark:bg-zinc-800/50 rounded-xl p-2.5 border border-zinc-200 dark:border-zinc-700/50 backdrop-blur-md transition-all duration-300",
+                        "w-full bg-secondary/40 rounded-xl p-2.5 border border-border/50 transition-all duration-300",
                         status === "success"
                           ? "rounded-b-none border-b-0"
                           : "hover:border-emerald-500/30"
@@ -424,7 +422,7 @@ export default function EmailSendingStatus({
                     >
                       <div className="space-y-1 w-full">
                         <motion.span
-                          className="text-xs font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5"
+                          className="text-xs font-medium text-muted-foreground flex items-center gap-1.5"
                           initial={{ opacity: 1 }}
                           animate={{ opacity: 1 }}
                           transition={{
@@ -446,7 +444,7 @@ export default function EmailSendingStatus({
                             }}
                           >
                             <motion.span
-                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white dark:bg-zinc-900 shadow-lg border border-zinc-300 dark:border-zinc-700 text-sm font-medium text-zinc-900 dark:text-zinc-100 transition-colors duration-300"
+                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-secondary border border-border text-sm font-medium text-foreground transition-colors duration-300"
                               whileHover={{
                                 scale: 1.05,
                               }}
@@ -460,7 +458,7 @@ export default function EmailSendingStatus({
                             </motion.span>
                             <div className="flex flex-col items-start">
                               <motion.span
-                                className="font-medium text-zinc-900 dark:text-zinc-100 tracking-tight"
+                                className="font-medium text-foreground tracking-tight"
                                 initial={{
                                   opacity: status === "success" ? 1 : 0.7,
                                 }}
@@ -475,7 +473,7 @@ export default function EmailSendingStatus({
                                 {senderName}
                               </motion.span>
                               <motion.span
-                                className="text-xs text-zinc-500 dark:text-zinc-400"
+                                className="text-xs text-muted-foreground"
                                 initial={{ opacity: 1 }}
                                 animate={{ opacity: 1 }}
                                 transition={{
@@ -494,7 +492,7 @@ export default function EmailSendingStatus({
                     {/* To Section */}
                     <motion.div
                       className={cn(
-                        "w-full bg-zinc-50 dark:bg-zinc-800/50 rounded-xl p-2.5 border border-zinc-200 dark:border-zinc-700/50 backdrop-blur-md transition-all duration-300",
+                        "w-full bg-secondary/40 rounded-xl p-2.5 border border-border/50 transition-all duration-300",
                         status === "success"
                           ? "rounded-t-none border-t-0"
                           : "hover:border-emerald-500/30"
@@ -510,7 +508,7 @@ export default function EmailSendingStatus({
                     >
                       <div className="space-y-1 w-full">
                         <motion.span
-                          className="text-xs font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5"
+                          className="text-xs font-medium text-muted-foreground flex items-center gap-1.5"
                           initial={{ opacity: 1 }}
                           animate={{ opacity: 1 }}
                           transition={{
@@ -532,7 +530,7 @@ export default function EmailSendingStatus({
                             }}
                           >
                             <motion.span
-                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white dark:bg-zinc-900 shadow-lg border border-zinc-300 dark:border-zinc-700 text-sm font-medium text-zinc-900 dark:text-zinc-100 transition-colors duration-300"
+                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-secondary border border-border text-sm font-medium text-foreground transition-colors duration-300"
                               whileHover={{
                                 scale: 1.05,
                               }}
@@ -546,7 +544,7 @@ export default function EmailSendingStatus({
                             </motion.span>
                             <div className="flex flex-col items-start">
                               <motion.span
-                                className="font-medium text-zinc-900 dark:text-zinc-100 tracking-tight"
+                                className="font-medium text-foreground tracking-tight"
                                 initial={{
                                   opacity: status === "success" ? 1 : 0.7,
                                 }}
@@ -561,7 +559,7 @@ export default function EmailSendingStatus({
                                 {recipientName}
                               </motion.span>
                               <motion.span
-                                className="text-xs text-zinc-500 dark:text-zinc-400"
+                                className="text-xs text-muted-foreground"
                                 initial={{ opacity: 1 }}
                                 animate={{ opacity: 1 }}
                                 transition={{
@@ -581,7 +579,7 @@ export default function EmailSendingStatus({
               </div>
 
               <motion.div
-                className="flex items-center justify-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 mt-2"
+                className="flex items-center justify-center gap-2 text-xs text-muted-foreground mt-2"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{
@@ -610,7 +608,7 @@ export default function EmailSendingStatus({
                 {status !== "sending" && (
                   <Tooltip>
                     <TooltipTrigger>
-                      <Mail className="w-3 h-3 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors" />
+                      <Mail className="w-3 h-3 text-muted-foreground hover:text-foreground transition-colors" />
                     </TooltipTrigger>
                     <TooltipContent>
                       <p className="text-xs">

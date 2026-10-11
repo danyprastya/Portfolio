@@ -54,10 +54,10 @@ const Hero = () => {
       id="hero"
       className="relative flex items-center justify-center min-h-screen overflow-hidden"
     >
-      {/* Ambient bg */}
+      {/* Ambient bg — very faint, not overstimulating */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/3 left-1/4 w-[28rem] h-[28rem] rounded-full bg-primary/[0.06] blur-[140px]" />
-        <div className="absolute bottom-1/4 right-1/3 w-[22rem] h-[22rem] rounded-full bg-accent/[0.05] blur-[120px]" />
+        <div className="absolute top-1/3 left-1/4 w-[32rem] h-[32rem] rounded-full bg-primary/[0.04] blur-[160px]" />
+        <div className="absolute bottom-1/4 right-1/3 w-[24rem] h-[24rem] rounded-full bg-primary/[0.03] blur-[140px]" />
       </div>
 
       <div className="relative z-10 container-custom section-padding text-center max-w-4xl mx-auto">

@@ -58,23 +58,15 @@ const MinimalInput = ({
 
   return (
     <div className="relative group">
-      <motion.div
-        className="absolute -top-2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        layoutId={`top-border-${label}`}
-      />
-
       <div className="relative py-4">
         <motion.label
           className={cn(
             "absolute left-0 transition-all duration-300 pointer-events-none font-medium tracking-wide",
             isFocused || value
-              ? "-top-6 text-xs text-blue-600 dark:text-blue-400"
-              : "top-4 text-base text-zinc-500 dark:text-zinc-400"
+              ? "-top-6 text-xs text-primary"
+              : "top-4 text-base text-muted-foreground"
           )}
-          animate={{
-            y: isFocused || value ? 0 : 0,
-            scale: isFocused || value ? 1 : 1,
-          }}
+          animate={{ y: 0, scale: 1 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
         >
           {label}
@@ -90,27 +82,22 @@ const MinimalInput = ({
           disabled={disabled}
           autoComplete={autoComplete}
           className={cn(
-            "w-full bg-transparent border-0 border-b-2 focus:border-b-0 border-zinc-200 dark:border-zinc-700 px-0 py-3 transition-all duration-300",
-            // "focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none",
-            "text-zinc-900 dark:text-zinc-100 text-lg font-light",
-            "placeholder:text-zinc-400 dark:placeholder:text-zinc-500 placeholder:font-light",
+            "w-full bg-transparent border-0 border-b border-border px-0 py-3 transition-colors duration-200",
+            "text-foreground text-base",
+            "placeholder:text-muted-foreground/50",
             "disabled:opacity-50 disabled:cursor-not-allowed",
+            isFocused && "border-primary",
             className
           )}
         />
 
         <motion.div
-          className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500"
+          className="absolute bottom-0 left-0 h-px bg-primary"
           initial={{ width: 0 }}
           animate={{ width: isFocused ? "100%" : "0%" }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
         />
       </div>
-
-      <motion.div
-        className="absolute -bottom-2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        layoutId={`bottom-border-${label}`}
-      />
     </div>
   );
 };
@@ -129,23 +116,15 @@ const MinimalTextarea = ({
 
   return (
     <div className="relative group">
-      <motion.div
-        className="absolute -top-2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        layoutId={`top-border-${label}`}
-      />
-
       <div className="relative py-4">
         <motion.label
           className={cn(
             "absolute left-0 transition-all duration-300 pointer-events-none font-medium tracking-wide",
             isFocused || value
-              ? "-top-6 text-xs text-blue-600 dark:text-blue-400"
-              : "top-4 text-base text-zinc-500 dark:text-zinc-400"
+              ? "-top-6 text-xs text-primary"
+              : "top-4 text-base text-muted-foreground"
           )}
-          animate={{
-            y: isFocused || value ? 0 : 0,
-            scale: isFocused || value ? 1 : 1,
-          }}
+          animate={{ y: 0, scale: 1 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
         >
           {label}
@@ -160,27 +139,22 @@ const MinimalTextarea = ({
           disabled={disabled}
           rows={rows}
           className={cn(
-            "w-full bg-transparent border-0 border-b-2 focus:border-b-0 border-zinc-200 dark:border-zinc-700 px-0 py-3 transition-all duration-300",
-            // "focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none",
-            "text-zinc-900 dark:text-zinc-100 text-lg font-light leading-relaxed",
-            "placeholder:text-zinc-400 dark:placeholder:text-zinc-500 placeholder:font-light",
+            "w-full bg-transparent border-0 border-b border-border px-0 py-3 transition-colors duration-200",
+            "text-foreground text-base leading-relaxed",
+            "placeholder:text-muted-foreground/50",
             "disabled:opacity-50 disabled:cursor-not-allowed resize-none",
+            isFocused && "border-primary",
             className
           )}
         />
 
         <motion.div
-          className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500"
+          className="absolute bottom-0 left-0 h-px bg-primary"
           initial={{ width: 0 }}
           animate={{ width: isFocused ? "100%" : "0%" }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
         />
       </div>
-
-      <motion.div
-        className="absolute -bottom-2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        layoutId={`bottom-border-${label}`}
-      />
     </div>
   );
 };

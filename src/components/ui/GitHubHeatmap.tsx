@@ -157,7 +157,7 @@ export function GitHubHeatmap({ className }: { className?: string }) {
           { label: "Total contributions", value: stats.totalContributions, color: "text-foreground" },
           { label: "Current streak", value: `${stats.currentStreak}d`, color: "text-green-400" },
           { label: "Longest streak", value: `${stats.longestStreak}d`, color: "text-yellow-400" },
-          { label: "Public repos", value: stats.totalRepositories, color: "text-blue-400" },
+          { label: "Public repos", value: stats.totalRepositories, color: "text-primary" },
         ].map((s) => (
           <div key={s.label} className="glass-subtle rounded-lg p-4 border border-border/30">
             <div className={cn("text-2xl font-bold", s.color)}>{s.value}</div>
