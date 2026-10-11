@@ -93,8 +93,8 @@ export default function About() {
           </p>
         </motion.div>
 
-        {/* Two-column on desktop, stacked on mobile */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+        {/* Two-column on tablet+, stacked on mobile */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-16">
 
           {/* Left: Profile + Social */}
           <motion.div
@@ -102,7 +102,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="space-y-8"
+            className="space-y-6 md:space-y-8"
           >
             <ProfileCard profile={profileData} />
             <SocialCard social={socialData} />
@@ -114,7 +114,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="space-y-8"
+            className="space-y-6 md:space-y-8"
           >
             <TechStackCard techStack={techStackData} />
             <AchievementsCard achievements={achievementsData} />

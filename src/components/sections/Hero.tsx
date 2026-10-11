@@ -60,7 +60,7 @@ const Hero = () => {
         <div className="absolute bottom-1/4 right-1/3 w-[22rem] h-[22rem] rounded-full bg-accent/[0.05] blur-[120px]" />
       </div>
 
-      <div className="relative z-10 container-custom section-padding text-center max-w-3xl mx-auto">
+      <div className="relative z-10 container-custom section-padding text-center max-w-4xl mx-auto">
         <div className="space-y-8">
 
           {/* Availability badge — first thing they see */}
