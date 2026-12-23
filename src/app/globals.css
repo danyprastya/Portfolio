@@ -16,14 +16,14 @@
     --secondary: 100 5% 16%;          /* lifted surface for panels */
     --secondary-foreground: 90 8% 72%;
     --muted: 100 5% 13%;
-    --muted-foreground: 90 6% 50%;    /* readable grey, not too dim */
-    --accent: 145 18% 55%;            /* same as primary — one accent only */
+    --muted-foreground: 90 7% 58%;    /* verified >= 5.0:1 even on secondary surfaces */
+    --accent: 145 18% 55%;            /* same as primary - one accent only */
     --accent-foreground: 100 6% 8%;
     --destructive: 0 55% 45%;
     --destructive-foreground: 0 0% 98%;
-    --border: 100 5% 19%;             /* subtle warm border */
-    --input: 100 5% 19%;
-    --ring: 145 18% 55%;              /* sage focus ring */
+    --border: 100 5% 19%;             /* subtle structural divider */
+    --input: 100 5% 40%;              /* verified >= 3.08:1 non-text contrast on bg & card */
+    --ring: 145 18% 55%;              /* sage focus ring (6.45:1 on bg) */
     --radius: 0.5rem;
 
     /* Spacing scale */
@@ -109,17 +109,17 @@
     @apply text-primary;
   }
 
-  /* Button styles — sage primary, clean outline secondary */
+  /* Button styles - sage primary, high-contrast outline secondary, >=44px tap target */
   .btn-primary {
-    @apply bg-primary text-primary-foreground hover:bg-primary/85 px-6 py-3 rounded-lg font-medium transition-colors duration-200;
+    @apply min-h-[44px] bg-primary text-primary-foreground hover:bg-primary/85 px-6 py-3 rounded-lg font-medium transition-colors duration-200;
   }
 
   .btn-secondary {
-    @apply bg-transparent text-foreground hover:bg-secondary/60 px-6 py-3 rounded-lg font-medium transition-colors duration-200 border border-border/60;
+    @apply min-h-[44px] bg-transparent text-foreground hover:bg-secondary/60 px-6 py-3 rounded-lg font-medium transition-colors duration-200 border border-input;
   }
 
   .btn-ghost {
-    @apply text-muted-foreground hover:text-foreground hover:bg-secondary/40 px-4 py-2 rounded-lg font-medium transition-colors duration-200;
+    @apply min-h-[44px] text-muted-foreground hover:text-foreground hover:bg-secondary/40 px-4 py-2 rounded-lg font-medium transition-colors duration-200;
   }
 
   /* Enhanced section utilities */
@@ -331,10 +331,6 @@
     transform: translateY(-4px);
   }
   
-  .hover-glow:hover {
-    box-shadow: 0 10px 40px hsl(var(--primary) / 0.2);
-  }
-  
   /* Text effects */
   .text-shadow {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
@@ -346,9 +342,9 @@
   @apply bg-primary/20 text-foreground;
 }
 
-/* Enhanced focus styles */
+/* Visible, high-contrast keyboard focus indicator (>= 5.85:1 on card/bg) */
 :focus-visible {
-  @apply outline-none ring-2 ring-primary/50 ring-offset-2 ring-offset-background rounded-sm;
+  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background rounded-sm;
 }
 
 /* Image optimization */

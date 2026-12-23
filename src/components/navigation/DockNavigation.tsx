@@ -14,41 +14,31 @@ import { useState, useEffect } from "react";
 const data = [
   {
     title: "Home",
-    icon: (
-      <HomeIcon className="h-full w-full text-neutral-600 dark:text-neutral-300" />
-    ),
+    icon: <HomeIcon className="h-full w-full text-foreground" aria-hidden="true" />,
     href: "#hero",
     sectionId: "hero",
   },
   {
-    title: "About Me",
-    icon: (
-      <CircleUser className="h-full w-full text-neutral-600 dark:text-neutral-300" />
-    ),
+    title: "About",
+    icon: <CircleUser className="h-full w-full text-foreground" aria-hidden="true" />,
     href: "#about",
     sectionId: "about",
   },
   {
     title: "Services",
-    icon: (
-      <Layers className="h-full w-full text-neutral-600 dark:text-neutral-300" />
-    ),
+    icon: <Layers className="h-full w-full text-foreground" aria-hidden="true" />,
     href: "#services",
     sectionId: "services",
   },
   {
-    title: "Projects",
-    icon: (
-      <FolderCode className="h-full w-full text-neutral-600 dark:text-neutral-300" />
-    ),
+    title: "Work",
+    icon: <FolderCode className="h-full w-full text-foreground" aria-hidden="true" />,
     href: "#projects",
     sectionId: "projects",
   },
   {
     title: "Contact",
-    icon: (
-      <HeadsetIcon className="h-full w-full text-neutral-600 dark:text-neutral-300" />
-    ),
+    icon: <HeadsetIcon className="h-full w-full text-foreground" aria-hidden="true" />,
     href: "#contact",
     sectionId: "contact",
   },
@@ -82,23 +72,35 @@ export function DockNavigation() {
   }, []);
 
   return (
-    <div className="bottom-2 left-1/2 max-w-full hidden lg:block fixed -translate-x-1/2 z-50">
+    <nav
+      aria-label="Primary navigation"
+      className="bottom-2 left-1/2 max-w-full hidden lg:block fixed -translate-x-1/2 z-50"
+    >
       <Dock className="items-end pb-3">
-        {data.map((item, idx) => (
-          <Link key={idx} href={item.href}>
-            <DockItem
-              className={`aspect-square rounded-full transition-colors duration-200 ${
-                activeSection === item.sectionId
-                  ? "bg-primary/15 dark:bg-primary/20 ring-1 ring-primary/30"
-                  : "bg-gray-200 dark:bg-neutral-800"
-              }`}
+        {data.map((item) => {
+          const isActive = activeSection === item.sectionId;
+          return (
+            <Link
+              key={item.sectionId}
+              href={item.href}
+              aria-label={item.title}
+              aria-current={isActive ? "location" : undefined}
+              className="rounded-full"
             >
-              <DockLabel>{item.title}</DockLabel>
-              <DockIcon>{item.icon}</DockIcon>
-            </DockItem>
-          </Link>
-        ))}
+              <DockItem
+                className={`aspect-square rounded-full transition-colors duration-200 border ${
+                  isActive
+                    ? "bg-primary/25 border-primary"
+                    : "bg-secondary border-input hover:border-primary/60"
+                }`}
+              >
+                <DockLabel>{item.title}</DockLabel>
+                <DockIcon>{item.icon}</DockIcon>
+              </DockItem>
+            </Link>
+          );
+        })}
       </Dock>
-    </div>
+    </nav>
   );
 }

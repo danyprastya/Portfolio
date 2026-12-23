@@ -6,39 +6,42 @@ import { cn } from "@/lib/utils";
 const services = [
   {
     number: "01",
-    title: "Web Development",
+    title: "Full-Stack Web Applications",
     description:
-      "Custom web apps that load fast and look right on every device. From landing pages to full dashboards with auth, data, and admin panels.",
+      "Need more than a static marketing page? I engineer web applications with real business logic behind them: role-based dashboards, booking and inventory systems, payment checkouts, and CMS-backed portals built on Next.js, TypeScript, and PostgreSQL.",
     deliverables: [
-      "Responsive websites",
-      "Admin dashboards",
-      "E-commerce stores",
-      "Company profiles",
+      "Web apps & client portals",
+      "Operational dashboards",
+      "Database & REST API design",
+      "Auth & Stripe billing flows",
     ],
+    cta: "Scope a web application",
   },
   {
     number: "02",
-    title: "AI Automation",
+    title: "Workflow Automation & Applied AI",
     description:
-      "Automate the repetitive parts of your workflow. Connect your tools, process data automatically, and free up time for the work that actually matters.",
+      "When a team spends hours copying data between spreadsheets, chat apps, and internal tools, I replace that glue work with code. That includes n8n webhook pipelines, OCR and LLM document parsers, Telegram bots, and live telemetry dashboards for connected hardware.",
     deliverables: [
-      "n8n workflow automation",
-      "AI-powered data processing",
-      "Chatbot integrations",
-      "OCR & document parsing",
+      "n8n & webhook pipelines",
+      "OCR & LLM document extraction",
+      "Custom bots & API integrations",
+      "ESP32 & MQTT sensor dashboards",
     ],
+    cta: "Automate a workflow",
   },
   {
     number: "03",
-    title: "Maintenance & Support",
+    title: "Existing Codebases & Production Support",
     description:
-      "Keep existing software running properly. Bug fixes, performance audits, and feature additions. You don't have to manage it yourself.",
+      "Not every engagement starts from an empty repository. I step into live applications to track down stubborn bugs, tighten slow database queries or frontend bottlenecks, ship new features, and keep cloud deployments healthy.",
     deliverables: [
-      "Bug fixes & patches",
-      "Performance audits",
-      "Feature additions",
-      "Hosting & deployment",
+      "Debugging & codebase cleanup",
+      "Query & load-time tuning",
+      "Incremental feature builds",
+      "Deployment & server upkeep",
     ],
+    cta: "Ask about an existing codebase",
   },
 ];
 
@@ -50,7 +53,6 @@ export default function Services() {
   return (
     <section id="services" className="section-padding">
       <div className="container-custom max-w-5xl">
-
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -59,9 +61,10 @@ export default function Services() {
           transition={{ duration: 0.5 }}
           className="mb-16"
         >
-          <h2 className="heading-lg text-foreground">What I build</h2>
-          <p className="body-base mt-2 max-w-lg">
-            Three things I do well. If your project fits, reach out.
+          <h2 className="heading-lg text-foreground">Engineering services</h2>
+          <p className="body-base mt-2 max-w-xl">
+            Most of my contract and freelance engineering work falls into one of
+            these three areas.
           </p>
         </motion.div>
 
@@ -78,15 +81,15 @@ export default function Services() {
                 transition={{ delay: index * 0.08, duration: 0.5 }}
                 className={cn(
                   "flex flex-col md:flex-row items-start gap-8 md:gap-16",
-                  "py-12 border-b border-border/30",
+                  "py-12 border-b border-border/40",
                   isEven && "md:flex-row-reverse"
                 )}
               >
-                {/* Large number — alternates left/right */}
-                <div className="flex-shrink-0 w-16 md:w-24">
+                {/* Large index number — subdued sage (#536e5d passes 3.34:1 large-text AA) */}
+                <div className="flex-shrink-0 w-16 md:w-24" aria-hidden="true">
                   <span
                     className={cn(
-                      "text-6xl md:text-8xl font-bold leading-none select-none tabular-nums text-primary/20",
+                      "text-6xl md:text-8xl font-bold leading-none select-none tabular-nums text-[#536e5d]",
                       isEven && "md:text-right block"
                     )}
                   >
@@ -94,7 +97,7 @@ export default function Services() {
                   </span>
                 </div>
 
-                {/* Content — stays left-aligned always */}
+                {/* Content */}
                 <div className="flex-1 space-y-4">
                   <h3 className="text-xl sm:text-2xl font-semibold text-foreground">
                     {service.title}
@@ -108,19 +111,22 @@ export default function Services() {
                     {service.deliverables.map((item) => (
                       <span
                         key={item}
-                        className="px-3 py-1 text-xs rounded-md bg-secondary/60 text-secondary-foreground border border-border/40"
+                        className="px-3 py-1 text-xs rounded-md bg-secondary/60 text-secondary-foreground border border-border/50"
                       >
                         {item}
                       </span>
                     ))}
                   </div>
 
-                  <button
-                    onClick={scrollToContact}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/70 transition-colors pt-1"
-                  >
-                    Get a quote
-                  </button>
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={scrollToContact}
+                      className="min-h-[44px] inline-flex items-center text-sm font-medium text-primary hover:text-foreground underline underline-offset-4 decoration-primary/50 hover:decoration-foreground transition-colors"
+                    >
+                      {service.cta}
+                    </button>
+                  </div>
                 </div>
               </motion.div>
             );
@@ -130,17 +136,17 @@ export default function Services() {
         {/* Footer note */}
         <div className="mt-12">
           <p className="text-sm text-muted-foreground">
-            Not seeing what you need?{" "}
+            Working on a technical problem that doesn&apos;t neatly fit above?{" "}
             <button
+              type="button"
               onClick={scrollToContact}
-              className="text-foreground underline underline-offset-2 hover:text-primary transition-colors"
+              className="min-h-[44px] inline-flex items-center text-foreground underline underline-offset-4 hover:text-primary transition-colors"
             >
-              Reach out anyway.
+              Send over the details.
             </button>{" "}
-            I might know someone who can help.
+            If I&apos;m not the right engineer for it, I&apos;ll tell you upfront.
           </p>
         </div>
-
       </div>
     </section>
   );

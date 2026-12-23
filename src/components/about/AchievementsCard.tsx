@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import { motion } from "motion/react";
 
 interface AchievementsCardProps {
@@ -9,71 +8,35 @@ interface AchievementsCardProps {
       label: string;
       value: number;
       suffix?: string;
-      color: string;
     }>;
     highlights: string[];
   };
 }
 
 export function AchievementsCard({ achievements }: AchievementsCardProps) {
-  const [counters, setCounters] = useState(achievements.stats.map(() => 0));
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-          achievements.stats.forEach((stat, index) => {
-            const duration = 2000;
-            const steps = 60;
-            const increment = stat.value / steps;
-            let current = 0;
-            const timer = setInterval(() => {
-              current += increment;
-              if (current >= stat.value) {
-                current = stat.value;
-                clearInterval(timer);
-              }
-              setCounters((prev) => {
-                const next = [...prev];
-                next[index] = Math.floor(current);
-                return next;
-              });
-            }, duration / steps);
-          });
-        }
-      },
-      { threshold: 0.3 }
-    );
-    if (containerRef.current) observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, [achievements.stats, hasAnimated]);
-
   return (
-    <div ref={containerRef}>
-      <div className="grid grid-cols-2 gap-3">
-        {achievements.stats.map((stat, index) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={hasAnimated ? { opacity: 1, scale: 1 } : {}}
-            transition={{ delay: index * 0.1, duration: 0.4 }}
-            className="text-center p-3 sm:p-4 rounded-xl bg-secondary/30 border border-border/30"
+    <div className="rounded-xl border border-border/50 bg-card p-5 sm:p-6 space-y-4">
+      <h3 className="text-sm font-semibold text-foreground">
+        What I focus on
+      </h3>
+      <ul className="space-y-2.5">
+        {achievements.highlights.map((item, index) => (
+          <motion.li
+            key={item}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.05, duration: 0.35 }}
+            className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
           >
-            <div
-              className="text-2xl font-bold tabular-nums mb-0.5"
-              style={{ color: stat.color }}
-            >
-              {counters[index]}{stat.suffix ?? ""}
-            </div>
-            <div className="text-xs text-muted-foreground font-medium leading-tight">
-              {stat.label}
-            </div>
-          </motion.div>
+            <span
+              className="mt-2 h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0"
+              aria-hidden="true"
+            />
+            <span>{item}</span>
+          </motion.li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

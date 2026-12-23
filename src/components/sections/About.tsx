@@ -11,16 +11,19 @@ import { Github, Linkedin } from "lucide-react";
 
 const profileData = {
   imageUrl: "/profile_pic.png",
-  title: "Hello, I'm Dany Prastya",
+  title: "Dany Prastya",
   description: (
     <>
-      2+ years building <strong>production web apps</strong> and{" "}
-      <strong>AI-powered automation</strong> for real businesses.
-      I handle the full stack, from database schema to deployment, so
-      the product actually ships and keeps running.
+      I&apos;ve spent the past two years building production software for
+      companies in tourism, construction, and retail, alongside my Informatics
+      Engineering studies at ITENAS Bandung. Most of my work starts with a messy
+      operational bottleneck: equipment rentals tracked on spreadsheets, manual
+      customer check-ins, or scattered sensor readings. I prefer writing
+      straightforward, typed code over clever abstractions so the system stays
+      easy to maintain months later.
     </>
   ),
-  role: ["Full Stack Developer"],
+  role: ["Software Engineer"],
 };
 
 const socialData = {
@@ -33,7 +36,7 @@ const socialData = {
       name: "GitHub",
       url: "https://github.com/danyprastya",
       icon: Github,
-      color: "hover:bg-gray-700 hover:text-white",
+      color: "hover:bg-secondary hover:text-foreground",
     },
     {
       name: "LinkedIn",
@@ -51,16 +54,16 @@ const socialData = {
 
 const achievementsData = {
   stats: [
-    { label: "Projects Shipped", value: 10, suffix: "+", color: "#10b981" },
-    { label: "Years Building", value: 2, suffix: "+", color: "#3b82f6" },
-    { label: "Technologies", value: 15, suffix: "+", color: "#f59e0b" },
-    { label: "Avg. Response", value: 24, suffix: "h", color: "#8b5cf6" },
+    { label: "Production Systems", value: 10, suffix: "+" },
+    { label: "Years in Engineering", value: 2, suffix: "+" },
+    { label: "Stack & Tooling", value: 15, suffix: "+" },
+    { label: "Response Window", value: 24, suffix: "h" },
   ],
   highlights: [
-    "Shipped production apps for real businesses",
-    "Built IoT monitoring systems with real-time dashboards",
-    "Integrated AI-powered automation workflows",
-    "Serve clients across different timezones",
+    "Full-stack web apps and internal dashboards running in production",
+    "ESP32 firmware and MQTT dashboards for live environmental telemetry",
+    "OCR, LLM extraction, and webhook pipelines replacing manual data entry",
+    "Async engineering collaboration with teams across timezones",
   ],
 };
 
@@ -78,7 +81,6 @@ export default function About() {
   return (
     <section id="about" className="section-padding">
       <div className="container-custom">
-
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -88,14 +90,14 @@ export default function About() {
           className="mb-12"
         >
           <h2 className="heading-lg text-foreground">About</h2>
-          <p className="body-base mt-2 max-w-lg">
-            A bit about who I am and what I spend my time building.
+          <p className="body-base mt-2 max-w-xl">
+            Where I work, what I use day to day, and the kinds of engineering
+            problems I usually take on.
           </p>
         </motion.div>
 
         {/* Two-column on tablet+, stacked on mobile */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-16">
-
           {/* Left: Profile + Social */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -108,7 +110,7 @@ export default function About() {
             <SocialCard social={socialData} />
           </motion.div>
 
-          {/* Right: Tech Stack + Achievements */}
+          {/* Right: Tech Stack + Engineering Highlights */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -119,20 +121,18 @@ export default function About() {
             <TechStackCard techStack={techStackData} />
             <AchievementsCard achievements={achievementsData} />
           </motion.div>
-
         </div>
 
-        {/* GitHub heatmap -- full width below both columns */}
+        {/* GitHub heatmap — full width below both columns */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-10"
+          className="mt-12"
         >
           <GitHubHeatmap />
         </motion.div>
-
       </div>
     </section>
   );

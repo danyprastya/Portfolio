@@ -32,66 +32,89 @@ interface SocialCardProps {
 
 const statusColor = (status: string) => {
   switch (status) {
-    case "available": return "bg-emerald-500";
-    case "busy": return "bg-amber-500";
-    case "unavailable": return "bg-red-500";
-    default: return "bg-muted-foreground";
+    case "available":
+      return "bg-emerald-500";
+    case "busy":
+      return "bg-amber-500";
+    case "unavailable":
+      return "bg-red-500";
+    default:
+      return "bg-muted-foreground";
+  }
+};
+
+const statusLabel = (status: string) => {
+  switch (status) {
+    case "available":
+      return "Open to engineering work";
+    case "busy":
+      return "Limited availability";
+    case "unavailable":
+      return "Currently booked";
+    default:
+      return "Open to work";
   }
 };
 
 export function SocialCard({ social }: SocialCardProps) {
   const handleWhatsApp = () => {
     const message = encodeURIComponent(
-      "Hi Dany! I'm interested in discussing a project with you."
+      "Hi Dany, I came across your portfolio and wanted to talk about an engineering project."
     );
     window.open(
       `https://wa.me/${social.contacts.whatsapp.replace(/[^\d]/g, "")}?text=${message}`,
-      "_blank"
+      "_blank",
+      "noopener,noreferrer"
     );
   };
 
   return (
     <div className="space-y-5">
-      {/* Availability + location */}
+      {/* Availability + location — static real-state dot, no endless ping */}
       <div className="flex flex-wrap items-center gap-4">
-        <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary/40 border border-border/30">
-          <div className="relative flex-shrink-0">
-            <div className={cn("w-2.5 h-2.5 rounded-full", statusColor(social.availability.status))} />
-            <div className={cn("absolute inset-0 w-2.5 h-2.5 rounded-full animate-ping opacity-60", statusColor(social.availability.status))} />
-          </div>
-          <span className="text-sm font-medium text-foreground">Open to work</span>
+        <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary/40 border border-border/50">
+          <span
+            className={cn(
+              "w-2.5 h-2.5 rounded-full flex-shrink-0",
+              statusColor(social.availability.status)
+            )}
+            aria-hidden="true"
+          />
+          <span className="text-sm font-medium text-foreground">
+            {statusLabel(social.availability.status)}
+          </span>
         </div>
 
         <div className="flex items-center gap-3 text-sm text-muted-foreground">
           <span className="flex items-center gap-1">
-            <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
+            <MapPin className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
             {social.availability.location}
           </span>
           <span className="flex items-center gap-1">
-            <Clock3 className="w-3.5 h-3.5 flex-shrink-0" />
+            <Clock3 className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
             {social.availability.timezone}
           </span>
         </div>
       </div>
 
-      {/* Contact buttons — all always visible, wrap on small screens */}
-      <div className="flex flex-wrap items-center gap-2">
-        {/* WhatsApp */}
+      {/* Contact buttons — >=48px tap targets, >=3:1 border contrast */}
+      <div className="flex flex-wrap items-center gap-2.5">
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
+                type="button"
                 onClick={handleWhatsApp}
-                aria-label="WhatsApp Chat"
+                aria-label="Message Dany on WhatsApp"
                 className={cn(
                   "w-12 h-12 p-0 flex-shrink-0",
-                  "bg-secondary/60 text-muted-foreground",
-                  "hover:bg-emerald-600 hover:text-white",
-                  "border border-border/40",
+                  "bg-secondary/60 text-foreground",
+                  "hover:bg-emerald-700 hover:text-white",
+                  "border border-input",
                   "transition-colors duration-200 rounded-xl"
                 )}
               >
-                <Phone className="w-5 h-5" />
+                <Phone className="w-5 h-5" aria-hidden="true" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" className="text-sm">
@@ -100,10 +123,8 @@ export function SocialCard({ social }: SocialCardProps) {
           </Tooltip>
         </TooltipProvider>
 
-        {/* Email */}
         <EmailDialog email={social.contacts.email} />
 
-        {/* GitHub + LinkedIn — always visible */}
         <EnhancedSocialButton />
       </div>
     </div>

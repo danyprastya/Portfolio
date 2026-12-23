@@ -5,7 +5,7 @@
       "name": "Gamplong Studio",
       "category": "Website",
       "image": "/projects/gamplong.webp",
-      "description": "Tourism site needed real-time visibility into equipment rentals and visitor flow. Built a dashboard with live asset tracking, booking management, and analytics. Staff reduced manual tracking time significantly and visitor check-in became instant.",
+      "description": "An operations and booking platform for a tourism venue that had outgrown manual logs. I built a Next.js and PostgreSQL dashboard to track equipment rentals in real time, speed up visitor check-ins, and handle online payments through Stripe.",
       "githubUrl": "https://github.com/lokacraft/arthaloka-gamplongstudio.git",
       "websiteUrl": "https://gamplongstudio.vercel.app/",
       "technologies": [
@@ -21,7 +21,7 @@
       "name": "PT. Nadhif Putra Sejahtera",
       "category": "Website",
       "image": "/projects/nadhif.webp",
-      "description": "Construction company needed a modern web presence to showcase their heavy equipment fleet. Delivered a responsive company profile with a dynamic equipment catalog, rental booking flow, and admin panel for inventory management.",
+      "description": "Web platform and heavy-equipment catalog for a construction rental company. Built on Next.js and Sanity CMS so their operations staff can update fleet availability, review incoming rental requests, and edit inventory without touching code.",
       "githubUrl": "https://github.com/lokacraft/arthaloka-ptnadhif.git",
       "websiteUrl": "https://ptnadhifputrasejahtera.vercel.app",
       "technologies": [
@@ -37,7 +37,7 @@
       "name": "Rumah Struktur",
       "category": "Website",
       "image": "/projects/rumahstruktur.webp",
-      "description": "Structural engineering firm needed a professional site to attract new clients. Built a service portfolio with project gallery, team showcase, and integrated contact forms that streamlined their client inquiry pipeline.",
+      "description": "Project portfolio and client intake portal for a structural engineering consultancy. Built with React, Node.js, and Firebase, pairing their engineering case studies with structured inquiry forms and internal reporting charts.",
       "githubUrl": "https://github.com/lokacraft/arthaloka-rumahstruktur.git",
       "websiteUrl": "https://arthaloka-rumahstruktur.vercel.app/",
       "technologies": [
@@ -53,7 +53,7 @@
       "name": "Pertenunan Astiti",
       "category": "Website",
       "image": "/projects/astiti.webp",
-      "description": "Traditional weaving heritage site needed a way to educate visitors about Indonesian fabrics. Integrated an ML-powered fabric recommendation engine that matches users with fabrics based on their preferences and provides cultural context.",
+      "description": "A digital archive and catalog for traditional Indonesian woven textiles. Alongside the Next.js frontend, I wrote a Python recommendation service that matches visitors with fabric patterns based on their preferences and documents the cultural background of each weave.",
       "githubUrl": "https://github.com/lokacraft/arthaloka-tenunastiti.git",
       "websiteUrl": "https://pertenunanastiti.vercel.app/",
       "technologies": ["Next.js", "TypeScript", "Machine Learning", "Tailwind CSS", "Python"]
@@ -63,7 +63,7 @@
       "name": "Arthaloka Technology",
       "category": "Website",
       "image": "/projects/arthaloka.webp",
-      "description": "Tech company needed a corporate site that converts visitors into leads. Built a polished SaaS-style landing page with service portfolios, client case studies, and a streamlined contact funnel.",
+      "description": "Company site and lead intake system for a software consultancy. Built with Next.js, TypeScript, and Sanity CMS so the team can publish engineering case studies, update service scopes, and route client inquiries directly to the right people.",
       "githubUrl": "https://github.com/lokacraft/lokacraft-official-website.git",
       "websiteUrl": "https://www.arthaloka.technology",
       "technologies": [
@@ -79,7 +79,7 @@
       "name": "Aquadex",
       "category": "IoT",
       "image": "/projects/aquadex.webp",
-      "description": "Community needed affordable water quality monitoring. Built an IoT system with ESP32 sensors measuring turbidity and pH in real-time, paired with a web dashboard for alerts, historical trends, and remote monitoring.",
+      "description": "Low-cost water quality monitoring system built around ESP32 microcontrollers. Sensor firmware reads pH and turbidity levels and publishes telemetry over MQTT to a React and Firebase dashboard with threshold alerts and historical graphs.",
       "githubUrl": "https://github.com/Luxlon/Aquadex.git",
       "websiteUrl": "https://aquadex-six.vercel.app",
       "technologies": ["Arduino", "ESP32", "MQTT", "React", "Firebase"]
@@ -89,7 +89,7 @@
       "name": "SkamGuard",
       "category": "Website",
       "image": "/projects/skamguard.webp",
-      "description": "Hackathon project tackling Indonesia's scam epidemic. Built a real-time AI defense platform that analyzes suspicious texts and screenshots using OCR, URL intelligence, and Gemini AI to calculate risk scores and provide actionable safety steps.",
+      "description": "Built during a hackathon to help people check suspicious messages and screenshots for common Indonesian online scams. The app runs OCR on uploaded images, inspects embedded URLs, and uses Gemini via Firebase Genkit to score fraud risk and suggest concrete next steps.",
       "githubUrl": "https://github.com/bilalarief/SkamGuard",
       "websiteUrl": "https://github.com/bilalarief/SkamGuard",
       "technologies": [
@@ -106,7 +106,7 @@
       "name": "FinTrack AI",
       "category": "Website",
       "image": "/projects/finatracker.webp",
-      "description": "Personal finance tracking was too tedious. Built a PWA with AI-powered receipt scanning, a Telegram bot for on-the-go logging, and spending analytics — making expense tracking effortless.",
+      "description": "A progressive web app I built because logging daily expenses by hand got old fast. You can photograph a receipt or send a quick message to its Telegram bot, and Gemini parses the items into Firebase for monthly spending breakdowns.",
       "githubUrl": "https://github.com/danyprastya/Fintrack-AI",
       "websiteUrl": "https://fintrack-ai.vercel.app",
       "technologies": [

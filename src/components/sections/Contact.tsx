@@ -1,165 +1,185 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion, AnimatePresence } from "motion/react";
-import { Mail, User, MessageSquare, Send } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import EmailSendingStatus from "@/components/ui/email-sending-status";
 
-// Validation schema
 const contactSchema = z.object({
   name: z
     .string()
-    .min(2, "Name must be at least 2 characters")
-    .max(50, "Name must be less than 50 characters"),
-  email: z.string().email("Please enter a valid email address"),
+    .min(2, "Please enter at least 2 characters for your name.")
+    .max(50, "Name must be under 50 characters."),
+  email: z.string().email("Please enter a valid email address."),
   subject: z
     .string()
-    .min(5, "Subject must be at least 5 characters")
-    .max(100, "Subject must be less than 100 characters"),
+    .min(5, "Subject must be at least 5 characters.")
+    .max(100, "Subject must be under 100 characters."),
   message: z
     .string()
-    .min(10, "Message must be at least 10 characters")
-    .max(1000, "Message must be less than 1000 characters"),
+    .min(10, "Message must be at least 10 characters.")
+    .max(1000, "Message must be under 1000 characters."),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
 type EmailStatus = "sending" | "success" | "error";
 
-
-
-// Input component interfaces
-interface AnimatedInputProps {
+interface FieldProps {
+  id: string;
   label: string;
   placeholder: string;
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;
-  className?: string;
+  error?: string;
   autoComplete?: string;
   type?: string;
 }
 
-// Minimalist Input Component - No backgrounds, just borders and text
 const MinimalInput = ({
+  id,
   label,
   placeholder,
   value,
   onChange,
   disabled = false,
-  className = "",
+  error,
   autoComplete = "off",
   type = "text",
-}: AnimatedInputProps) => {
+}: FieldProps) => {
   const [isFocused, setIsFocused] = useState(false);
+  const errorId = `${id}-error`;
 
   return (
-    <div className="relative group">
-      <div className="relative py-4">
-        <motion.label
-          className={cn(
-            "absolute left-0 transition-all duration-300 pointer-events-none font-medium tracking-wide",
-            isFocused || value
-              ? "-top-6 text-xs text-primary"
-              : "top-4 text-base text-muted-foreground"
-          )}
-          animate={{ y: 0, scale: 1 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-        >
-          {label}
-        </motion.label>
+    <div className="space-y-2">
+      <label
+        htmlFor={id}
+        className={cn(
+          "block text-sm font-medium transition-colors duration-200",
+          isFocused ? "text-primary" : "text-foreground"
+        )}
+      >
+        {label}
+      </label>
 
+      <div className="relative">
         <input
+          id={id}
           type={type}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          placeholder={isFocused ? placeholder : ""}
+          placeholder={placeholder}
           disabled={disabled}
           autoComplete={autoComplete}
+          aria-invalid={!!error}
+          aria-describedby={error ? errorId : undefined}
           className={cn(
-            "w-full bg-transparent border-0 border-b border-border px-0 py-3 transition-colors duration-200",
+            "w-full min-h-[44px] bg-transparent border-0 border-b border-input px-1 py-2.5 transition-colors duration-200",
             "text-foreground text-base",
-            "placeholder:text-muted-foreground/50",
+            "placeholder:text-muted-foreground/70",
             "disabled:opacity-50 disabled:cursor-not-allowed",
             isFocused && "border-primary",
-            className
+            error && "border-red-400"
           )}
         />
 
         <motion.div
-          className="absolute bottom-0 left-0 h-px bg-primary"
+          className="absolute bottom-0 left-0 h-0.5 bg-primary pointer-events-none"
           initial={{ width: 0 }}
           animate={{ width: isFocused ? "100%" : "0%" }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
         />
       </div>
+
+      {error && (
+        <p
+          id={errorId}
+          role="alert"
+          className="flex items-center gap-1.5 text-red-400 text-sm"
+        >
+          <AlertCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </p>
+      )}
     </div>
   );
 };
 
-// Minimalist Textarea Component
 const MinimalTextarea = ({
+  id,
   label,
   placeholder,
   value,
   onChange,
   disabled = false,
-  className = "",
-  rows = 4,
-}: AnimatedInputProps & { rows?: number }) => {
+  error,
+  rows = 5,
+}: FieldProps & { rows?: number }) => {
   const [isFocused, setIsFocused] = useState(false);
+  const errorId = `${id}-error`;
 
   return (
-    <div className="relative group">
-      <div className="relative py-4">
-        <motion.label
-          className={cn(
-            "absolute left-0 transition-all duration-300 pointer-events-none font-medium tracking-wide",
-            isFocused || value
-              ? "-top-6 text-xs text-primary"
-              : "top-4 text-base text-muted-foreground"
-          )}
-          animate={{ y: 0, scale: 1 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-        >
-          {label}
-        </motion.label>
+    <div className="space-y-2">
+      <label
+        htmlFor={id}
+        className={cn(
+          "block text-sm font-medium transition-colors duration-200",
+          isFocused ? "text-primary" : "text-foreground"
+        )}
+      >
+        {label}
+      </label>
 
+      <div className="relative">
         <textarea
+          id={id}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          placeholder={isFocused ? placeholder : ""}
+          placeholder={placeholder}
           disabled={disabled}
           rows={rows}
+          aria-invalid={!!error}
+          aria-describedby={error ? errorId : undefined}
           className={cn(
-            "w-full bg-transparent border-0 border-b border-border px-0 py-3 transition-colors duration-200",
+            "w-full bg-transparent border-0 border-b border-input px-1 py-2.5 transition-colors duration-200",
             "text-foreground text-base leading-relaxed",
-            "placeholder:text-muted-foreground/50",
-            "disabled:opacity-50 disabled:cursor-not-allowed resize-none",
+            "placeholder:text-muted-foreground/70",
+            "disabled:opacity-50 disabled:cursor-not-allowed resize-y",
             isFocused && "border-primary",
-            className
+            error && "border-red-400"
           )}
         />
 
         <motion.div
-          className="absolute bottom-0 left-0 h-px bg-primary"
+          className="absolute bottom-0 left-0 h-0.5 bg-primary pointer-events-none"
           initial={{ width: 0 }}
           animate={{ width: isFocused ? "100%" : "0%" }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
         />
       </div>
+
+      {error && (
+        <p
+          id={errorId}
+          role="alert"
+          className="flex items-center gap-1.5 text-red-400 text-sm"
+        >
+          <AlertCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </p>
+      )}
     </div>
   );
 };
 
-// Main Contact Component
 export default function Contact() {
   const [emailStatus, setEmailStatus] = useState<EmailStatus | null>(null);
   const [currentFormData, setCurrentFormData] =
@@ -184,13 +204,29 @@ export default function Contact() {
 
   const formValues = watch();
 
+  const handleStatusComplete = () => {
+    setEmailStatus(null);
+    setCurrentFormData(null);
+  };
+
+  // Allow dismissing status modal with Escape key (R-26, R-32)
+  useEffect(() => {
+    if (!emailStatus || emailStatus === "sending") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setEmailStatus(null);
+        setCurrentFormData(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [emailStatus]);
+
   const onSubmit = async (formData: ContactFormData) => {
-    // Store form data for the status component
     setCurrentFormData(formData);
     setEmailStatus("sending");
 
     try {
-
       const submitData = new FormData();
       submitData.append("name", formData.name);
       submitData.append("email", formData.email);
@@ -206,7 +242,6 @@ export default function Contact() {
 
       if (response.ok) {
         setEmailStatus("success");
-
         setTimeout(() => {
           reset();
           setEmailStatus(null);
@@ -215,33 +250,31 @@ export default function Contact() {
       } else {
         setEmailStatus("error");
         setErrorMessage(
-          result.error || "Failed to send email. Please try again later."
+          result.error || "Could not send your message. Please try again or email me directly."
         );
       }
-    } catch (error) {
-      console.error("Error sending email:", error);
+    } catch {
       setEmailStatus("error");
       setErrorMessage(
-        "Network error. Please check your connection and try again."
+        "Network error while sending. Check your connection or reach out directly via email."
       );
     }
   };
 
-  const handleStatusComplete = () => {
-    setEmailStatus(null);
-    setCurrentFormData(null);
-  };
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center py-20 px-4">
-      {/* Background blur overlay */}
+    <section
+      id="contact"
+      className="relative section-padding min-h-[85vh] flex items-center justify-center scroll-mt-16"
+    >
+      {/* Modal backdrop */}
       <AnimatePresence>
         {emailStatus && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/20 dark:bg-black/40 backdrop-blur-sm z-40"
+            onClick={emailStatus !== "sending" ? handleStatusComplete : undefined}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
           />
         )}
       </AnimatePresence>
@@ -250,9 +283,12 @@ export default function Contact() {
       <AnimatePresence>
         {emailStatus && currentFormData && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Message delivery status"
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
+            exit={{ opacity: 0, scale: 0.95 }}
             className="fixed inset-0 flex items-center justify-center z-50 p-4"
           >
             <EmailSendingStatus
@@ -269,233 +305,110 @@ export default function Contact() {
         )}
       </AnimatePresence>
 
-      {/* Floating decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute top-20 left-10 w-2 h-2 bg-blue-500/20 rounded-full"
-          animate={{
-            y: [0, -20, 0],
-            opacity: [0.2, 0.6, 0.2],
-          }}
-          transition={{ duration: 4, repeat: Infinity }}
-        />
-        <motion.div
-          className="absolute top-1/3 right-20 w-1 h-1 bg-purple-500/30 rounded-full"
-          animate={{
-            y: [0, -15, 0],
-            opacity: [0.3, 0.7, 0.3],
-          }}
-          transition={{ duration: 3, repeat: Infinity, delay: 1 }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 left-1/4 w-1.5 h-1.5 bg-blue-400/25 rounded-full"
-          animate={{
-            y: [0, -10, 0],
-            opacity: [0.25, 0.5, 0.25],
-          }}
-          transition={{ duration: 5, repeat: Infinity, delay: 2 }}
-        />
-      </div>
-
-      <div className="w-full max-w-4xl mx-auto">
+      <div className="container-custom max-w-3xl mx-auto">
         {/* Header */}
-        <div className="mb-12 text-left sm:text-center">
-          <h2 className="heading-lg text-foreground">Get in touch</h2>
-          <p className="body-base mt-2 max-w-xl sm:mx-auto">
-            Usually reply within a day. Fill this in and I&apos;ll follow up
-            with a few questions to scope things properly.
+        <div className="mb-12 text-left">
+          <h2 className="heading-lg text-foreground">
+            Tell me what you&apos;re building
+          </h2>
+          <p className="body-base mt-2 max-w-2xl">
+            Send over a short brief, a link to an existing repo, or a rough
+            timeline. I read every message myself and usually reply within 24
+            hours.
           </p>
-          <div className="flex items-center sm:justify-center gap-2 mt-3 text-sm text-muted-foreground">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
-            Available for new projects · UTC+7
+          <div className="flex items-center gap-2 mt-4 text-sm text-muted-foreground">
+            <span
+              className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"
+              aria-hidden="true"
+            />
+            <span>Available for engineering roles &amp; contracts · UTC+7</span>
           </div>
         </div>
 
         {/* Contact Form */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          className="max-w-3xl mx-auto"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
         >
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-12">
-            {/* Name and Email Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.4, duration: 0.4 }}
-              >
-                <MinimalInput
-                  label="Your Name"
-                  placeholder="What should I call you?"
-                  value={formValues.name || ""}
-                  onChange={(value) => setValue("name", value)}
-                  disabled={isSubmitting}
-                  autoComplete="name"
-                  className={cn(errors.name && "border-red-500")}
-                />
-                {errors.name && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-2 mt-2 text-red-500 text-sm"
-                  >
-                    <User className="w-4 h-4" />
-                    {errors.name.message}
-                  </motion.div>
-                )}
-              </motion.div>
+          <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-8 pb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <MinimalInput
+                id="contact-name"
+                label="Your name"
+                placeholder="Your name"
+                value={formValues.name || ""}
+                onChange={(value) =>
+                  setValue("name", value, { shouldValidate: !!errors.name })
+                }
+                disabled={isSubmitting}
+                autoComplete="name"
+                error={errors.name?.message}
+              />
 
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.45, duration: 0.4 }}
-              >
-                <MinimalInput
-                  label="Email Address"
-                  placeholder="Where can I reach you?"
-                  type="email"
-                  value={formValues.email || ""}
-                  onChange={(value) => setValue("email", value)}
-                  disabled={isSubmitting}
-                  autoComplete="email"
-                  className={cn(errors.email && "border-red-500")}
-                />
-                {errors.email && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-2 mt-2 text-red-500 text-sm"
-                  >
-                    <Mail className="w-4 h-4" />
-                    {errors.email.message}
-                  </motion.div>
-                )}
-              </motion.div>
+              <MinimalInput
+                id="contact-email"
+                label="Email address"
+                placeholder="email@example.com"
+                type="email"
+                value={formValues.email || ""}
+                onChange={(value) =>
+                  setValue("email", value, { shouldValidate: !!errors.email })
+                }
+                disabled={isSubmitting}
+                autoComplete="email"
+                error={errors.email?.message}
+              />
             </div>
 
-            {/* Subject */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.4 }}
-            >
-              <MinimalInput
-                label="Subject"
-                placeholder="What's on your mind?"
-                value={formValues.subject || ""}
-                onChange={(value) => setValue("subject", value)}
-                disabled={isSubmitting}
-                autoComplete="off"
-                className={cn(errors.subject && "border-red-500")}
-              />
-              {errors.subject && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-2 mt-2 text-red-500 text-sm"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  {errors.subject.message}
-                </motion.div>
-              )}
-            </motion.div>
+            <MinimalInput
+              id="contact-subject"
+              label="Subject"
+              placeholder="Web application, backend pipeline, codebase support..."
+              value={formValues.subject || ""}
+              onChange={(value) =>
+                setValue("subject", value, { shouldValidate: !!errors.subject })
+              }
+              disabled={isSubmitting}
+              autoComplete="off"
+              error={errors.subject?.message}
+            />
 
-            {/* Message */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.4 }}
-            >
-              <MinimalTextarea
-                label="Your Message"
-                placeholder="Tell me about your project, idea, or just say hello..."
-                value={formValues.message || ""}
-                onChange={(value) => setValue("message", value)}
-                disabled={isSubmitting}
-                rows={6}
-                className={cn(errors.message && "border-red-500")}
-              />
-              {errors.message && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-2 mt-2 text-red-500 text-sm"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  {errors.message.message}
-                </motion.div>
-              )}
-            </motion.div>
+            <MinimalTextarea
+              id="contact-message"
+              label="Project details"
+              placeholder="Describe what you're trying to build, what stack it's on (if any), and your target timeline..."
+              value={formValues.message || ""}
+              onChange={(value) =>
+                setValue("message", value, { shouldValidate: !!errors.message })
+              }
+              disabled={isSubmitting}
+              rows={5}
+              error={errors.message?.message}
+            />
 
-            {/* Submit Button */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.4 }}
-              className="flex justify-center pt-8"
-            >
-              <motion.button
+            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <button
                 type="submit"
                 disabled={isSubmitting}
-                whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
-                whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
-                className={cn(
-                  "group relative rounded-full px-16 py-5 text-lg font-light tracking-wide transition-all duration-500",
-                  "text-zinc-900 dark:text-zinc-100 border-2 border-zinc-300 dark:border-zinc-700",
-                  "hover:border-blue-500 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400",
-                  "disabled:opacity-50 disabled:cursor-not-allowed",
-                  "focus:outline-none focus:ring-4 focus:ring-blue-500/10"
-                )}
+                className="btn-primary inline-flex items-center justify-center gap-2.5 w-full sm:w-auto text-base disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  layoutId="button-bg"
-                />
+                {isSubmitting ? "Sending message..." : "Send message"}
+              </button>
 
-                <div className="relative flex items-center justify-center gap-4">
-                  {isSubmitting ? (
-                    <>
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{
-                          duration: 1,
-                          repeat: Infinity,
-                          ease: "linear",
-                        }}
-                        className="w-5 h-5 border border-current border-t-transparent rounded-full"
-                      />
-                      <span>Sending your message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Send Message</span>
-                      <motion.div
-                        whileHover={{ x: 4 }}
-                        transition={{ type: "spring", stiffness: 400 }}
-                      >
-                        <Send className="w-5 h-5" />
-                      </motion.div>
-                    </>
-                  )}
-                </div>
-              </motion.button>
-            </motion.div>
+              <p className="text-xs text-muted-foreground">
+                Prefer direct email?{" "}
+                <a
+                  href="mailto:danyprastyaalhakim@gmail.com"
+                  className="text-foreground underline underline-offset-4 hover:text-primary transition-colors"
+                >
+                  danyprastyaalhakim@gmail.com
+                </a>
+              </p>
+            </div>
           </form>
         </motion.div>
-
-        {/* Footer Message */}
-        {/* <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 0.8 }}
-          className="text-center mt-16"
-        >
-          <p className="text-zinc-500 dark:text-zinc-400 font-light">
-            Usually respond within <span className="text-blue-600 dark:text-blue-400 font-medium">24 hours</span>
-          </p>
-        </motion.div> */}
       </div>
     </section>
   );

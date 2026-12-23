@@ -50,7 +50,7 @@
       {
         "name": "PostgreSQL",
         "icon": "SiPostgresql",
-        "description": "Document-oriented SQL database"
+        "description": "Relational SQL database for transactional applications"
       }
     ],
     "Cloud & DevOps": [

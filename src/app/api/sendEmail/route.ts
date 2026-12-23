@@ -129,7 +129,7 @@ export async function POST(request: Request) {
       from: "onboarding@resend.dev",
       to: process.env.MAIL_RECEIVER_ADDRESS as string,
       replyTo: email,
-      subject: `New Contact: ${subject} — from ${name}`,
+      subject: `New Contact: ${subject} (from ${name})`,
       html: adminEmailHTML,
       attachments: attachments.length > 0
         ? attachments.map((att) => ({ filename: att.filename, content: att.content }))

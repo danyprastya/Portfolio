@@ -25,21 +25,21 @@ const categoryIcons = {
   IoT: Cpu,
 };
 
-// ─── Featured card — first project, full-width horizontal layout ───────────────
+// Featured card — first project, full-width horizontal layout
 const FeaturedCard = ({ project }: { project: Project }) => (
-  <div className="w-full rounded-xl overflow-hidden border border-border/40 bg-card group">
+  <article className="w-full rounded-xl overflow-hidden border border-border/50 bg-card group">
     <div className="grid md:grid-cols-2">
       {/* Image */}
       <div className="relative aspect-video md:aspect-auto min-h-[220px] overflow-hidden bg-secondary/30">
         <Image
           src={project.image}
-          alt={project.name}
+          alt={`Screenshot of ${project.name}`}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           sizes="(max-width: 768px) 100vw, 50vw"
           priority
         />
-        <span className="absolute top-3 left-3 px-2.5 py-1 text-xs font-medium rounded-md bg-background/85 text-foreground border border-border/40">
+        <span className="absolute top-3 left-3 px-2.5 py-1 text-xs font-medium rounded-md bg-background/95 text-foreground border border-border/60">
           {project.category}
         </span>
       </div>
@@ -57,7 +57,7 @@ const FeaturedCard = ({ project }: { project: Project }) => (
             {project.technologies?.slice(0, 5).map((tech) => (
               <span
                 key={tech}
-                className="px-2.5 py-0.5 text-xs rounded-md bg-secondary/60 text-secondary-foreground border border-border/30"
+                className="px-2.5 py-0.5 text-xs rounded-md bg-secondary/60 text-secondary-foreground border border-border/40"
               >
                 {tech}
               </span>
@@ -65,46 +65,48 @@ const FeaturedCard = ({ project }: { project: Project }) => (
           </div>
         </div>
 
-        <div className="flex items-center gap-5 pt-4 border-t border-border/20">
+        <div className="flex items-center gap-5 pt-3 border-t border-border/30">
           <a
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            aria-label={`View source repository for ${project.name}`}
+            className="min-h-[44px] inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            <Github className="w-4 h-4" />
-            Source
+            <Github className="w-4 h-4" aria-hidden="true" />
+            Repository
           </a>
           {project.showVisitLink !== false && (
             <a
               href={project.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/70 transition-colors"
+              aria-label={`Open live deployment for ${project.name}`}
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-foreground transition-colors"
             >
-              <ExternalLink className="w-3.5 h-3.5" />
-              Visit site
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              Live deployment
             </a>
           )}
         </div>
       </div>
     </div>
-  </div>
+  </article>
 );
 
-// ─── Regular card — 2-col grid ────────────────────────────────────────────────
+// Regular card — 2-col grid
 const ProjectCard = ({ project }: { project: Project }) => (
-  <div className="rounded-xl overflow-hidden border border-border/40 bg-card group flex flex-col h-full">
+  <article className="rounded-xl overflow-hidden border border-border/50 bg-card group flex flex-col h-full">
     {/* Image */}
     <div className="relative aspect-video overflow-hidden bg-secondary/30 flex-shrink-0">
       <Image
         src={project.image}
-        alt={project.name}
+        alt={`Screenshot of ${project.name}`}
         fill
         className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"
       />
-      <span className="absolute top-3 left-3 px-2.5 py-1 text-xs font-medium rounded-md bg-background/85 text-foreground border border-border/40">
+      <span className="absolute top-3 left-3 px-2.5 py-1 text-xs font-medium rounded-md bg-background/95 text-foreground border border-border/60">
         {project.category}
       </span>
     </div>
@@ -114,7 +116,7 @@ const ProjectCard = ({ project }: { project: Project }) => (
       <h3 className="text-base sm:text-lg font-semibold text-foreground leading-snug">
         {project.name}
       </h3>
-      <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 flex-1">
+      <p className="text-muted-foreground text-sm leading-relaxed flex-1">
         {project.description}
       </p>
 
@@ -122,7 +124,7 @@ const ProjectCard = ({ project }: { project: Project }) => (
         {project.technologies?.slice(0, 4).map((tech) => (
           <span
             key={tech}
-            className="px-2 py-0.5 text-xs rounded-md bg-secondary/60 text-secondary-foreground border border-border/30"
+            className="px-2 py-0.5 text-xs rounded-md bg-secondary/60 text-secondary-foreground border border-border/40"
           >
             {tech}
           </span>
@@ -134,33 +136,35 @@ const ProjectCard = ({ project }: { project: Project }) => (
         )}
       </div>
 
-      <div className="flex items-center gap-4 pt-3 border-t border-border/20 mt-auto">
+      <div className="flex items-center gap-5 pt-2 border-t border-border/30 mt-auto">
         <a
           href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+          aria-label={`View source repository for ${project.name}`}
+          className="min-h-[44px] inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
-          <Github className="w-3.5 h-3.5" />
-          Source
+          <Github className="w-3.5 h-3.5" aria-hidden="true" />
+          Repository
         </a>
         {project.showVisitLink !== false && (
           <a
             href={project.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:text-primary/70 transition-colors"
+            aria-label={`Open live deployment for ${project.name}`}
+            className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-foreground transition-colors"
           >
-            <ExternalLink className="w-3 h-3" />
-            Visit
+            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            Live deployment
           </a>
         )}
       </div>
     </div>
-  </div>
+  </article>
 );
 
-// ─── Section ──────────────────────────────────────────────────────────────────
+// Section
 const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
@@ -177,7 +181,6 @@ const Projects = () => {
   return (
     <section id="projects" className="section-padding">
       <div className="container-custom">
-
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -186,19 +189,22 @@ const Projects = () => {
           transition={{ duration: 0.5 }}
           className="mb-10"
         >
-          <h2 className="heading-lg text-foreground">Work</h2>
-          <p className="body-base mt-2 max-w-lg">
-            Things I have shipped. All production, all real clients.
+          <h2 className="heading-lg text-foreground">Selected work</h2>
+          <p className="body-base mt-2 max-w-xl">
+            Client platforms, operational dashboards, and connected systems
+            I&apos;ve built over the past two years.
           </p>
         </motion.div>
 
-        {/* Category filter */}
+        {/* Category filter — >=44px tap targets, >=3:1 interactive border */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="flex items-center gap-2 mb-8 flex-wrap"
+          className="flex items-center gap-2.5 mb-8 flex-wrap"
+          role="group"
+          aria-label="Filter projects by category"
         >
           {projectsData.categories.map((cat) => {
             const Icon = categoryIcons[cat as keyof typeof categoryIcons];
@@ -206,20 +212,22 @@ const Projects = () => {
             return (
               <button
                 key={cat}
+                type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedCategory(cat)}
                 className={cn(
-                  "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors duration-200",
+                  "min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors duration-200",
                   isSelected
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary/80 border border-border/40"
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-secondary/50 text-secondary-foreground border-input hover:text-foreground hover:bg-secondary/80"
                 )}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="w-4 h-4" aria-hidden="true" />
                 {cat}
               </button>
             );
           })}
-          <span className="text-xs text-muted-foreground ml-2">
+          <span className="text-sm text-muted-foreground ml-2" aria-live="polite">
             {filteredProjects.length} project{filteredProjects.length !== 1 ? "s" : ""}
           </span>
         </motion.div>
@@ -235,14 +243,21 @@ const Projects = () => {
             className="space-y-5"
           >
             {filteredProjects.length === 0 ? (
-              <div className="py-16 text-center">
+              <div className="py-16 px-4 rounded-xl border border-border/50 bg-card text-center space-y-4">
                 <p className="text-muted-foreground text-sm">
-                  No projects in this category yet.
+                  No shipped projects are filed under &quot;{selectedCategory}&quot; right now.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("All")}
+                  className="btn-secondary text-sm"
+                >
+                  Show all projects
+                </button>
               </div>
             ) : (
               <>
-                {/* Featured — always first, full width */}
+                {/* Featured — first item, full width */}
                 {featured && (
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -273,7 +288,6 @@ const Projects = () => {
             )}
           </motion.div>
         </AnimatePresence>
-
       </div>
     </section>
   );

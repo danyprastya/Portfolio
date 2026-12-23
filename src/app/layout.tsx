@@ -8,16 +8,15 @@ import { ToastProvider } from "@/components/ui/toast";
 export const metadata: Metadata = {
   title: "Dany Prastya | Software Engineer",
   description:
-    "Software Engineer based in Indonesia. I write the backend, wire up the frontend, and ship it. No handoff needed.",
+    "Software Engineer in Indonesia building full-stack web applications, backend APIs, and automated workflows.",
   keywords: [
     "Software Engineer",
-    "Web Developer",
-    "AI Automation",
-    "Next.js Developer",
-    "React Developer",
-    "n8n Automation",
-    "Freelance Developer",
+    "Full-Stack Engineer",
+    "Backend Development",
+    "Next.js",
     "TypeScript",
+    "PostgreSQL",
+    "Workflow Automation",
     "Dany Prastya",
   ],
   authors: [{ name: "Dany Prastya" }],
@@ -35,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Dany Prastya | Software Engineer",
     description:
-      "Software Engineer building web systems, APIs, and AI-powered automation. 10+ shipped projects.",
+      "Software Engineer in Indonesia building full-stack web applications, backend APIs, and automated workflows.",
     url: "https://danyportofolio.vercel.app",
     siteName: "Dany Prastya",
     locale: "en_US",
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Dany Prastya | Software Engineer",
     description:
-      "Software Engineer building web systems, APIs, and AI-powered automation. 10+ shipped projects.",
+      "Software Engineer in Indonesia building full-stack web applications, backend APIs, and automated workflows.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -85,6 +84,12 @@ export default function RootLayout({
         <meta name="theme-color" content="#111210" />
       </head>
       <body className={`${inter.variable} ${plusJakarta.variable} antialiased`}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:font-medium"
+        >
+          Skip to main content
+        </a>
         <div
           className={`${inter.className} min-h-screen w-full relative bg-background`}
         >

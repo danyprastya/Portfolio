@@ -8,29 +8,12 @@ import Footer from "@/components/sections/Footer";
 export default function HomePage() {
   return (
     <>
-      <main className="min-h-screen w-full relative">
+      <main id="main-content" className="min-h-screen w-full relative z-10">
         <Hero />
-        <section
-          id="about"
-          className="min-h-screen my-4 flex items-center justify-center"
-        >
-          <About />
-        </section>
-        <section id="services" className="py-8">
-          <Services />
-        </section>
-        <section
-          id="projects"
-          className="min-h-screen flex items-center justify-center"
-        >
-          <Projects />
-        </section>
-        <section
-          id="contact"
-          className="min-h-screen flex items-center justify-center"
-        >
-          <Contact />
-        </section>
+        <About />
+        <Services />
+        <Projects />
+        <Contact />
       </main>
       <Footer />
     </>

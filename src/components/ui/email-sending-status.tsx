@@ -104,11 +104,11 @@ export default function EmailSendingStatus({
   status,
   onComplete,
   senderName = "You",
-  senderEmail = "sender@example.com",
-  recipientName = "John Doe",
-  recipientEmail = "recipient@example.com",
-  subject = "Important Message",
-  errorMessage = "Failed to send email. Please try again.",
+  senderEmail = "email@example.com",
+  recipientName = "Dany Prastya",
+  recipientEmail = "danyprastyaalhakim@gmail.com",
+  subject = "Project inquiry",
+  errorMessage = "Could not send message. Please try again.",
 }: EmailSendingStatusProps) {
   const [displayMessage, setDisplayMessage] = useState("");
   const timestamp = new Date().toLocaleString();
@@ -199,7 +199,7 @@ export default function EmailSendingStatus({
     <TooltipProvider>
       <Card
         className={cn(
-          "w-full max-w-sm mx-auto p-6 h-[420px] flex flex-col bg-card border border-border/60 transition-all duration-500",
+          "w-full max-w-sm mx-auto p-6 min-h-[420px] flex flex-col bg-card border border-border/60 transition-all duration-500",
           getBackgroundColor()
         )}
       >
@@ -348,7 +348,7 @@ export default function EmailSendingStatus({
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${status}-title`}
-                  className="text-lg tracking-tighter font-semibold uppercase text-foreground"
+                  className="text-lg tracking-tight font-semibold text-foreground"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
@@ -357,9 +357,9 @@ export default function EmailSendingStatus({
                     ease: [0.22, 1, 0.36, 1] as const,
                   }}
                 >
-                  {status === "sending" && "Email in Progress"}
-                  {status === "success" && "Email Sent"}
-                  {status === "error" && "Email Failed"}
+                  {status === "sending" && "Sending message"}
+                  {status === "success" && "Message delivered"}
+                  {status === "error" && "Delivery failed"}
                 </motion.h2>
               </AnimatePresence>
 
@@ -613,13 +613,25 @@ export default function EmailSendingStatus({
                     <TooltipContent>
                       <p className="text-xs">
                         {status === "success"
-                          ? "Email delivered successfully with confirmation"
-                          : "Email delivery failed - please check your connection"}
+                          ? "Email delivered successfully"
+                          : "Delivery failed. Check your connection or try again."}
                       </p>
                     </TooltipContent>
                   </Tooltip>
                 )}
               </motion.div>
+
+              {status !== "sending" && onComplete && (
+                <div className="pt-3 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={onComplete}
+                    className="btn-secondary text-xs py-1.5 px-4 min-h-[36px]"
+                  >
+                    Close
+                  </button>
+                </div>
+              )}
             </motion.div>
           </div>
         </CardContent>

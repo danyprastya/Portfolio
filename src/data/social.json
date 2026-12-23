@@ -2,11 +2,11 @@
   "personal": {
     "name": "Dany Prastya",
     "nickname": "Dany",
-    "title": "Web Developer & AI Automation",
-    "tagline": "I build websites that work and automate the stuff that shouldn't need a human",
-    "bio": "Web developer with 2+ years shipping production apps. I build fast, responsive sites and wire up AI-powered automation so businesses can stop wasting time on repetitive work. Based in Indonesia, working with clients worldwide.",
+    "title": "Software Engineer",
+    "tagline": "I build software that holds up in production.",
+    "bio": "Software engineer in Indonesia with 2+ years shipping full-stack web applications, backend APIs, automated workflows, and IoT monitoring tools for teams across tourism, construction, and retail.",
     "location": "Indonesia",
-    "availability": "Available for projects",
+    "availability": "Available for engineering roles & contracts",
     "email": "danyprastyaalhakim@gmail.com",
     "phone": "+62 852-5842-1749",
     "resume": "/resume/CV-Dany_Prastya-Full_Stack_Developer.pdf"
@@ -29,24 +29,24 @@
     "whatsapp": {
       "number": "085258421749",
       "url": "https://wa.me/6285258421749",
-      "message": "Hi Dany! I'm interested in discussing a project with you."
+      "message": "Hi Dany, I came across your portfolio and wanted to talk about an engineering project."
     },
     "email": {
       "address": "danyprastyaalhakim@gmail.com",
-      "subject": "Project Inquiry"
+      "subject": "Engineering Project Inquiry"
     }
   },
   "experience": [
     {
-      "title": "Freelance Web Developer",
-      "company": "Self-Employed",
+      "title": "Independent Software Engineer",
+      "company": "Contract & Freelance",
       "period": "2023 - Present",
-      "description": "Building web applications, company profiles, and dashboards for clients across industries",
+      "description": "Designing and shipping full-stack web systems, operational dashboards, and backend pipelines for client teams.",
       "achievements": [
-        "Shipped 10+ production web projects",
-        "Built real-time dashboards for tourism and construction companies",
-        "Integrated AI-powered features including OCR and risk scoring",
-        "Delivered IoT monitoring systems with live data visualization"
+        "Shipped 10+ production applications across web and connected hardware",
+        "Built booking, inventory, and asset-tracking systems for tourism and construction firms",
+        "Engineered OCR, LLM extraction, and webhook automation pipelines",
+        "Developed ESP32 sensor firmware and MQTT dashboards for water quality monitoring"
       ]
     }
   ],
@@ -56,7 +56,7 @@
       "school": "National Institute of Technology Bandung (ITENAS)",
       "period": "2022 - Present",
       "status": "In Progress",
-      "description": "Studying software engineering, algorithms, and modern development practices"
+      "description": "Focusing on software architecture, data structures, and distributed systems."
     }
   ],
   "testimonials": []
