@@ -7,8 +7,10 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { index: "01", title: "Work", href: "#projects", sectionId: "projects" },
   { index: "02", title: "Services", href: "#services", sectionId: "services" },
-  { index: "03", title: "About", href: "#about", sectionId: "about" },
-  { index: "04", title: "Contact", href: "#contact", sectionId: "contact" },
+  { index: "03", title: "Process", href: "#process", sectionId: "process" },
+  { index: "04", title: "About", href: "#about", sectionId: "about" },
+  { index: "05", title: "Experience", href: "#experience", sectionId: "experience" },
+  { index: "06", title: "Contact", href: "#contact", sectionId: "contact" },
 ];
 
 export function DockNavigation() {
@@ -51,25 +53,25 @@ export function DockNavigation() {
 
   return (
     <header className="hidden lg:block fixed top-0 left-0 right-0 z-50 bg-background/92 backdrop-blur-md border-b border-border/60">
-      <div className="container-custom px-12 xl:px-14 h-16 flex items-center justify-between gap-8">
-        {/* Brand + live Bandung clock */}
-        <div className="flex items-center gap-4">
+      <div className="container-custom px-6 lg:px-10 xl:px-14 h-16 flex items-center justify-between gap-4 xl:gap-8">
+        {/* Brand + location */}
+        <div className="flex items-center gap-3 flex-shrink-0">
           <Link
             href="#hero"
             className="font-display text-base font-semibold tracking-tight text-foreground hover:text-primary transition-colors py-2"
           >
             Dany Prastya
           </Link>
-          <span className="text-border select-none" aria-hidden="true">
+          <span className="hidden xl:inline text-border select-none" aria-hidden="true">
             /
           </span>
-          <span className="font-mono-meta text-xs text-muted-foreground tabular-nums">
+          <span className="hidden xl:inline font-mono-meta text-xs text-muted-foreground tabular-nums">
             Bandung, Indonesia
           </span>
         </div>
 
         {/* Indexed editorial scrollspy nav */}
-        <nav aria-label="Primary navigation" className="flex items-center gap-1">
+        <nav aria-label="Primary navigation" className="flex items-center gap-0.5 xl:gap-1">
           {navItems.map((item) => {
             const isActive = activeSection === item.sectionId;
             return (
@@ -78,7 +80,7 @@ export function DockNavigation() {
                 href={item.href}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-md text-sm transition-colors",
+                  "min-h-[44px] px-2.5 xl:px-3.5 inline-flex items-center gap-1.5 rounded-md text-xs xl:text-sm transition-colors",
                   isActive
                     ? "text-foreground font-medium bg-secondary/70"
                     : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
@@ -99,8 +101,8 @@ export function DockNavigation() {
         </nav>
 
         {/* Status + quick CTA */}
-        <div className="flex items-center gap-4">
-          <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+        <div className="flex items-center gap-3 xl:gap-4 flex-shrink-0">
+          <div className="hidden xl:inline-flex items-center gap-2 text-xs text-muted-foreground">
             <span
               className="h-2 w-2 rounded-full bg-emerald-500 flex-shrink-0"
               aria-hidden="true"
@@ -109,7 +111,7 @@ export function DockNavigation() {
           </div>
           <Link
             href="#contact"
-            className="min-h-[38px] px-4 py-1.5 inline-flex items-center rounded-md border border-input text-xs font-medium text-foreground hover:border-primary hover:text-primary transition-colors"
+            className="min-h-[38px] px-3.5 xl:px-4 py-1.5 inline-flex items-center rounded-md border border-input text-xs font-medium text-foreground hover:border-primary hover:text-primary transition-colors"
           >
             Start a project
           </Link>

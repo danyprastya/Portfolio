@@ -39,7 +39,7 @@ const Hero = () => {
     <section
       id="hero"
       aria-label="Introduction"
-      className="relative pt-24 sm:pt-28 lg:pt-32 pb-16 sm:pb-20 lg:pb-24 px-5 sm:px-8 md:px-12 lg:px-12 xl:px-14 border-b border-border/60"
+      className="relative pt-20 sm:pt-24 lg:pt-32 pb-14 sm:pb-20 lg:pb-24 px-5 sm:px-8 md:px-12 lg:px-10 xl:px-14 border-b border-border/60"
     >
       <div className="container-custom">
         {/* Top editorial metadata strip */}
@@ -47,9 +47,9 @@ const Hero = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-wrap items-center justify-between gap-3 pb-6 sm:pb-8 border-b border-border/50"
+          className="flex flex-wrap items-center justify-between gap-3 pb-5 sm:pb-7 border-b border-border/50"
         >
-          <span className="font-mono-meta text-xs text-muted-foreground">
+          <span className="font-mono-meta text-[11px] sm:text-xs text-muted-foreground">
             FULL-STACK WEB DEVELOPER / INDONESIA
           </span>
         </motion.div>
@@ -59,13 +59,13 @@ const Hero = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="py-10 sm:py-14 lg:py-16"
+          className="py-7 sm:py-11 lg:py-14"
         >
-          <h1 className="font-display font-semibold tracking-[-0.035em] leading-[1.03] text-[2.35rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6rem]">
+          <h1 className="font-display font-semibold tracking-[-0.035em] leading-[1.06] sm:leading-[1.04] text-[1.95rem] sm:text-5xl md:text-6xl lg:text-[4.5rem] xl:text-[5.5rem]">
             <span className="block text-foreground">
               I deliver web applications
             </span>
-            <span className="block text-primary sm:pl-12 md:pl-24 lg:pl-36">
+            <span className="block text-primary sm:pl-10 md:pl-20 lg:pl-32">
               that look sharp &amp; stay fast
             </span>
             <span className="block text-foreground">
@@ -79,10 +79,10 @@ const Hero = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.16, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-8 sm:pt-10 border-t border-border/60 items-start"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 pt-7 sm:pt-10 border-t border-border/60 items-start"
         >
           {/* Left column: human voice + primary actions */}
-          <div className="lg:col-span-5 space-y-7">
+          <div className="lg:col-span-5 space-y-6 sm:space-y-7">
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-[54ch]">
               I&apos;m <strong className="font-medium text-foreground">Dany Prastya</strong>, a web
               developer based in Bandung. I design and build custom web apps,
@@ -90,11 +90,11 @@ const Hero = () => {
               both the backend logic and the interface your users interact with.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <button
                 type="button"
                 onClick={() => scrollToSection("projects")}
-                className="btn-primary inline-flex items-center justify-center gap-2 text-sm sm:text-base"
+                className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm sm:text-base"
               >
                 <span>Explore selected work</span>
                 <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
@@ -103,7 +103,7 @@ const Hero = () => {
               <button
                 type="button"
                 onClick={() => scrollToSection("contact")}
-                className="btn-secondary inline-flex items-center justify-center text-sm sm:text-base"
+                className="btn-secondary w-full sm:w-auto inline-flex items-center justify-center text-sm sm:text-base"
               >
                 Get in touch
               </button>
@@ -120,7 +120,7 @@ const Hero = () => {
           </div>
 
           {/* Right column: architectural 2x2 proof grid */}
-          <div className="lg:col-span-7 lg:pl-6">
+          <div className="lg:col-span-7 lg:pl-4 xl:pl-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-border/60">
               {ledgerMetrics.map((item) => (
                 <div

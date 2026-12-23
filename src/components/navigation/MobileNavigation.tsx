@@ -9,8 +9,10 @@ import socialData from "@/data/social.json";
 const navItems = [
   { id: "projects", index: "01", label: "Work" },
   { id: "services", index: "02", label: "Services" },
-  { id: "about", index: "03", label: "About" },
-  { id: "contact", index: "04", label: "Contact" },
+  { id: "process", index: "03", label: "How I Work" },
+  { id: "about", index: "04", label: "About" },
+  { id: "experience", index: "05", label: "Experience" },
+  { id: "contact", index: "06", label: "Contact" },
 ];
 
 const MobileNavigation = () => {
@@ -103,7 +105,7 @@ const MobileNavigation = () => {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-xs bg-card border-l border-border flex flex-col justify-between"
+              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-xs bg-card border-l border-border flex flex-col justify-between overflow-y-auto"
             >
               <div>
                 <div className="flex items-center justify-between px-6 h-16 border-b border-border/60">
@@ -121,15 +123,15 @@ const MobileNavigation = () => {
                   </button>
                 </div>
 
-                <nav aria-label="Mobile navigation" className="px-6 py-6 divide-y divide-border/40">
+                <nav aria-label="Mobile navigation" className="px-6 py-4 divide-y divide-border/40">
                   {navItems.map((item) => (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => scrollToSection(item.id)}
-                      className="w-full min-h-[56px] flex items-baseline justify-between py-3 text-left group"
+                      className="w-full min-h-[50px] flex items-baseline justify-between py-2.5 text-left group"
                     >
-                      <span className="font-display text-2xl font-medium text-foreground group-hover:text-primary transition-colors">
+                      <span className="font-display text-xl sm:text-2xl font-medium text-foreground group-hover:text-primary transition-colors">
                         {item.label}
                       </span>
                       <span className="font-mono-meta text-xs text-muted-foreground group-hover:text-primary transition-colors">

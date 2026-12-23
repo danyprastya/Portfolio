@@ -169,12 +169,12 @@ const EmailDialog = ({ email }: { email: string }) => {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex-1 overflow-y-auto pr-1">
+        <div className="flex-1 overflow-y-auto px-1">
           <form
             onSubmit={handleSubmit(onSubmit)}
-            className="space-y-3 m-5 font-sans"
+            className="space-y-4 py-2 font-sans"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <AnimatedInput
                   label="Name"

@@ -7,8 +7,10 @@ import socialData from "@/data/social.json";
 const navLinks = [
   { index: "01", label: "Work", href: "#projects" },
   { index: "02", label: "Services", href: "#services" },
-  { index: "03", label: "About", href: "#about" },
-  { index: "04", label: "Contact", href: "#contact" },
+  { index: "03", label: "Process", href: "#process" },
+  { index: "04", label: "About", href: "#about" },
+  { index: "05", label: "Experience", href: "#experience" },
+  { index: "06", label: "Contact", href: "#contact" },
 ];
 
 export default function Footer() {
@@ -16,7 +18,7 @@ export default function Footer() {
 
   return (
     <footer className="relative z-10 border-t border-border/60 bg-background">
-      <div className="container-custom px-5 sm:px-8 md:px-12 lg:px-12 xl:px-14 py-10 sm:py-12">
+      <div className="container-custom px-5 sm:px-8 md:px-12 lg:px-10 xl:px-14 py-10 sm:py-12">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-border/40">
           <div className="space-y-1.5">
             <p className="font-display text-lg font-semibold text-foreground">

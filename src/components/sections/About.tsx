@@ -35,9 +35,9 @@ export default function About() {
       aria-labelledby="about-heading"
       className="section-padding border-b border-border/60 scroll-mt-16"
     >
-      <div className="container-custom space-y-16">
+      <div className="container-custom space-y-12 sm:space-y-16">
         {/* Top Editorial Spread — 100% photo-free */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-start">
           {/* Left 7 cols: Lead statement + narrative */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -83,11 +83,11 @@ export default function About() {
             transition={{ delay: 0.08, duration: 0.45 }}
             className="lg:col-span-5 border border-border/70 rounded-lg bg-card/50 divide-y divide-border/60"
           >
-            <div className="px-5 py-4 flex items-center justify-between gap-4">
-              <span className="font-mono-meta text-xs text-muted-foreground">
+            <div className="px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-4">
+              <span className="font-mono-meta text-xs text-muted-foreground flex-shrink-0">
                 STATUS
               </span>
-              <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground text-right">
                 <span
                   className="h-2 w-2 rounded-full bg-emerald-500 flex-shrink-0"
                   aria-hidden="true"
@@ -96,17 +96,17 @@ export default function About() {
               </span>
             </div>
 
-            <div className="px-5 py-4 flex items-center justify-between gap-4">
-              <span className="font-mono-meta text-xs text-muted-foreground">
+            <div className="px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-4">
+              <span className="font-mono-meta text-xs text-muted-foreground flex-shrink-0">
                 BASE
               </span>
-              <span className="text-sm text-foreground">
+              <span className="text-sm text-foreground text-right">
                 Bandung, Indonesia (UTC+7)
               </span>
             </div>
 
-            <div className="px-5 py-4 flex items-center justify-between gap-4">
-              <span className="font-mono-meta text-xs text-muted-foreground">
+            <div className="px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-4">
+              <span className="font-mono-meta text-xs text-muted-foreground flex-shrink-0">
                 ROLE
               </span>
               <span className="text-sm text-foreground text-right">
@@ -114,8 +114,8 @@ export default function About() {
               </span>
             </div>
 
-            <div className="px-5 py-4 flex items-center justify-between gap-4">
-              <span className="font-mono-meta text-xs text-muted-foreground">
+            <div className="px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-4">
+              <span className="font-mono-meta text-xs text-muted-foreground flex-shrink-0">
                 EDUCATION
               </span>
               <span className="text-sm text-foreground text-right">
@@ -124,7 +124,7 @@ export default function About() {
             </div>
 
             {/* Direct links & quick actions */}
-            <div className="px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-4 sm:px-5 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"

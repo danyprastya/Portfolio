@@ -96,7 +96,7 @@ const Projects = () => {
                   aria-pressed={isSelected}
                   onClick={() => setSelectedCategory(cat)}
                   className={cn(
-                    "min-h-[44px] px-4 py-2 rounded-md text-sm font-medium border transition-colors",
+                    "min-h-[44px] px-3 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors",
                     isSelected
                       ? "bg-primary text-primary-foreground border-primary"
                       : "bg-card text-secondary-foreground border-input hover:text-foreground hover:bg-secondary/60"
@@ -135,7 +135,7 @@ const Projects = () => {
         ) : (
           <>
             {/* DESKTOP (lg+): Interactive Split-Stage Index + Sticky Studio Showcase */}
-            <div className="hidden lg:grid lg:grid-cols-12 gap-12 xl:gap-16 pt-10 items-start">
+            <div className="hidden lg:grid lg:grid-cols-12 gap-10 xl:gap-14 pt-10 items-start">
               {/* Left 5 cols: Numbered interactive project ledger */}
               <div
                 className="lg:col-span-5 divide-y divide-border/50 border-b border-border/50"
@@ -217,7 +217,7 @@ const Projects = () => {
                           type="button"
                           onClick={() => stepProject(-1)}
                           aria-label="Previous project"
-                          className="w-10 h-10 rounded-md border border-input bg-card flex items-center justify-center text-foreground hover:border-primary hover:text-primary transition-colors"
+                          className="w-11 h-11 rounded-md border border-input bg-card flex items-center justify-center text-foreground hover:border-primary hover:text-primary transition-colors"
                         >
                           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                         </button>
@@ -225,7 +225,7 @@ const Projects = () => {
                           type="button"
                           onClick={() => stepProject(1)}
                           aria-label="Next project"
-                          className="w-10 h-10 rounded-md border border-input bg-card flex items-center justify-center text-foreground hover:border-primary hover:text-primary transition-colors"
+                          className="w-11 h-11 rounded-md border border-input bg-card flex items-center justify-center text-foreground hover:border-primary hover:text-primary transition-colors"
                         >
                           <ChevronRight className="w-4 h-4" aria-hidden="true" />
                         </button>
@@ -321,7 +321,7 @@ const Projects = () => {
             </div>
 
             {/* MOBILE & TABLET (< lg): Dedicated 1-col -> 2-col Editorial Case-Study Feed */}
-            <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
+            <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 pt-8">
               {filteredProjects.map((project, idx) => (
                 <article
                   key={project.id}
@@ -374,7 +374,7 @@ const Projects = () => {
                   </div>
 
                   {/* Action footer */}
-                  <div className="px-5 py-3.5 border-t border-border/50 flex items-center gap-5">
+                  <div className="px-5 py-3.5 border-t border-border/50 flex flex-wrap items-center gap-x-5 gap-y-2">
                     {project.showVisitLink !== false && (
                       <a
                         href={project.websiteUrl}

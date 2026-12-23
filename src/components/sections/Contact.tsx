@@ -253,11 +253,7 @@ export default function Contact() {
 
       if (response.ok) {
         setEmailStatus("success");
-        setTimeout(() => {
-          reset();
-          setEmailStatus(null);
-          setCurrentFormData(null);
-        }, 3000);
+        reset();
       } else {
         setEmailStatus("error");
         setErrorMessage(
@@ -326,9 +322,9 @@ export default function Contact() {
       </AnimatePresence>
 
       <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-start">
           {/* Left 5 cols: Editorial prompt + direct contact ledger */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="lg:col-span-5 space-y-6 sm:space-y-8">
             <div className="space-y-3">
               <span className="font-mono-meta text-xs text-primary block">
                 06 / CONTACT
@@ -413,14 +409,14 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-7 border border-border/70 rounded-lg bg-card/35 p-6 sm:p-8 lg:p-10"
+            className="lg:col-span-7 border border-border/70 rounded-lg bg-card/35 p-5 sm:p-8 lg:p-10"
           >
             <form
               onSubmit={handleSubmit(onSubmit)}
               noValidate
-              className="space-y-7"
+              className="space-y-6 sm:space-y-7"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7">
                 <MinimalInput
                   id="contact-name"
                   label="01 / YOUR NAME"
