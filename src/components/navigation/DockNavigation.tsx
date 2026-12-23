@@ -14,26 +14,6 @@ const navItems = [
 export function DockNavigation() {
   const [activeSection, setActiveSection] = useState("hero");
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [localTime, setLocalTime] = useState<string>("--:-- WIB");
-
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Jakarta",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-        }).format(new Date());
-        setLocalTime(`${formatted} WIB`);
-      } catch {
-        setLocalTime("UTC+7");
-      }
-    };
-    updateClock();
-    const interval = setInterval(updateClock, 30000);
-    return () => clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     const onScroll = () => {

@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Download, ArrowDownRight } from "lucide-react";
-import socialData from "@/data/social.json";
+import { ArrowDownRight } from "lucide-react";
 
 const ledgerMetrics = [
   {
