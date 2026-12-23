@@ -1,11 +1,11 @@
 {
-  "name": "Dany Prastya — Web Developer & AI Automation",
+  "name": "Dany Prastya | Full-Stack Web Developer",
   "short_name": "Dany Prastya",
-  "description": "Web developer building fast, functional sites and AI-powered automation workflows.",
+  "description": "Web developer in Indonesia building fast web applications, operational dashboards, and automated workflows.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0f",
-  "theme_color": "#2563eb",
+  "background_color": "#111311",
+  "theme_color": "#111311",
   "icons": [
     {
       "src": "/icons/favicon-16x16.png",

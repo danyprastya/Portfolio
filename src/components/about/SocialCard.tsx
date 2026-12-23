@@ -46,7 +46,7 @@ const statusColor = (status: string) => {
 const statusLabel = (status: string) => {
   switch (status) {
     case "available":
-      return "Open to engineering work";
+      return "Available for work";
     case "busy":
       return "Limited availability";
     case "unavailable":
@@ -59,7 +59,7 @@ const statusLabel = (status: string) => {
 export function SocialCard({ social }: SocialCardProps) {
   const handleWhatsApp = () => {
     const message = encodeURIComponent(
-      "Hi Dany, I came across your portfolio and wanted to talk about an engineering project."
+      "Hi Dany, I saw your portfolio and wanted to chat about a project."
     );
     window.open(
       `https://wa.me/${social.contacts.whatsapp.replace(/[^\d]/g, "")}?text=${message}`,

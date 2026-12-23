@@ -1,11 +1,15 @@
 {
   "projects": [
     {
-      "id": "project-1",
+      "id": "gamplong-studio",
       "name": "Gamplong Studio",
-      "category": "Website",
+      "category": "Web Platform",
+      "year": "2025",
+      "summary": "Equipment rental & visitor check-in dashboard for a tourism venue",
       "image": "/projects/gamplong.webp",
-      "description": "An operations and booking platform for a tourism venue that had outgrown manual logs. I built a Next.js and PostgreSQL dashboard to track equipment rentals in real time, speed up visitor check-ins, and handle online payments through Stripe.",
+      "width": 1501,
+      "height": 1125,
+      "description": "A tourism venue had outgrown tracking equipment rentals and ticket check-ins on paper and spreadsheets. I built a Next.js and PostgreSQL dashboard with live asset tracking, online booking, and Stripe checkout so staff could check visitors in immediately.",
       "githubUrl": "https://github.com/lokacraft/arthaloka-gamplongstudio.git",
       "websiteUrl": "https://gamplongstudio.vercel.app/",
       "technologies": [
@@ -17,11 +21,15 @@
       ]
     },
     {
-      "id": "project-2",
+      "id": "pt-nadhif",
       "name": "PT. Nadhif Putra Sejahtera",
-      "category": "Website",
+      "category": "Web Platform",
+      "year": "2025",
+      "summary": "Heavy-equipment fleet catalog & rental request platform",
       "image": "/projects/nadhif.webp",
-      "description": "Web platform and heavy-equipment catalog for a construction rental company. Built on Next.js and Sanity CMS so their operations staff can update fleet availability, review incoming rental requests, and edit inventory without touching code.",
+      "width": 999,
+      "height": 810,
+      "description": "Web platform and heavy-machinery catalog for a construction rental company. Built with Next.js and Sanity CMS so their operations staff can update fleet availability, review incoming rental inquiries, and manage inventory without editing code.",
       "githubUrl": "https://github.com/lokacraft/arthaloka-ptnadhif.git",
       "websiteUrl": "https://ptnadhifputrasejahtera.vercel.app",
       "technologies": [
@@ -33,91 +41,87 @@
       ]
     },
     {
-      "id": "project-3",
+      "id": "rumah-struktur",
       "name": "Rumah Struktur",
-      "category": "Website",
+      "category": "Web Platform",
+      "year": "2025",
+      "summary": "Client inquiry portal & project catalog for a structural consultancy",
       "image": "/projects/rumahstruktur.webp",
-      "description": "Project portfolio and client intake portal for a structural engineering consultancy. Built with React, Node.js, and Firebase, pairing their engineering case studies with structured inquiry forms and internal reporting charts.",
+      "width": 1920,
+      "height": 1071,
+      "description": "Project catalog and client intake site for a structural consulting firm. Built on React, Node.js, and Firebase, pairing their completed building case studies with structured consultation forms and internal reporting charts.",
       "githubUrl": "https://github.com/lokacraft/arthaloka-rumahstruktur.git",
       "websiteUrl": "https://arthaloka-rumahstruktur.vercel.app/",
       "technologies": [
         "React",
+        "Node.js",
+        "Firebase",
         "Chart.js",
-        "Firebase",
-        "Material-UI",
-        "Node.js"
+        "Material-UI"
       ]
     },
     {
-      "id": "project-4",
-      "name": "Pertenunan Astiti",
-      "category": "Website",
-      "image": "/projects/astiti.webp",
-      "description": "A digital archive and catalog for traditional Indonesian woven textiles. Alongside the Next.js frontend, I wrote a Python recommendation service that matches visitors with fabric patterns based on their preferences and documents the cultural background of each weave.",
-      "githubUrl": "https://github.com/lokacraft/arthaloka-tenunastiti.git",
-      "websiteUrl": "https://pertenunanastiti.vercel.app/",
-      "technologies": ["Next.js", "TypeScript", "Machine Learning", "Tailwind CSS", "Python"]
-    },
-    {
-      "id": "project-6",
-      "name": "Arthaloka Technology",
-      "category": "Website",
-      "image": "/projects/arthaloka.webp",
-      "description": "Company site and lead intake system for a software consultancy. Built with Next.js, TypeScript, and Sanity CMS so the team can publish engineering case studies, update service scopes, and route client inquiries directly to the right people.",
-      "githubUrl": "https://github.com/lokacraft/lokacraft-official-website.git",
-      "websiteUrl": "https://www.arthaloka.technology",
-      "technologies": [
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "Framer Motion",
-        "Sanity CMS"
-      ]
-    },
-    {
-      "id": "project-7",
-      "name": "Aquadex",
-      "category": "IoT",
-      "image": "/projects/aquadex.webp",
-      "description": "Low-cost water quality monitoring system built around ESP32 microcontrollers. Sensor firmware reads pH and turbidity levels and publishes telemetry over MQTT to a React and Firebase dashboard with threshold alerts and historical graphs.",
-      "githubUrl": "https://github.com/Luxlon/Aquadex.git",
-      "websiteUrl": "https://aquadex-six.vercel.app",
-      "technologies": ["Arduino", "ESP32", "MQTT", "React", "Firebase"]
-    },
-    {
-      "id": "project-8",
+      "id": "skamguard",
       "name": "SkamGuard",
-      "category": "Website",
+      "category": "AI & Agents",
+      "year": "2026",
+      "summary": "Real-time scam message & screenshot analyzer built with Genkit",
       "image": "/projects/skamguard.webp",
-      "description": "Built during a hackathon to help people check suspicious messages and screenshots for common Indonesian online scams. The app runs OCR on uploaded images, inspects embedded URLs, and uses Gemini via Firebase Genkit to score fraud risk and suggest concrete next steps.",
-      "githubUrl": "https://github.com/bilalarief/SkamGuard",
-      "websiteUrl": "https://github.com/bilalarief/SkamGuard",
+      "width": 1866,
+      "height": 975,
+      "description": "Built for the MyAI Future Hackathon to check suspicious WhatsApp or SMS messages before a victim transfers money. A four-step Firebase Genkit pipeline runs Gemini 2.0 Flash OCR on screenshots, scans links against VirusTotal and bank-phishing rules, cross-checks phone numbers, and queries Vertex AI Search to return a 0 to 100 risk score in English or Bahasa Malaysia.",
+      "githubUrl": "https://github.com/danyprastya/skamguard",
+      "websiteUrl": "https://skamguard.vercel.app/",
       "technologies": [
         "Next.js",
         "TypeScript",
-        "Tailwind CSS",
-        "Gemini AI",
-        "Firebase Genkit"
-      ],
-      "showVisitLink": false
+        "Firebase Genkit",
+        "Gemini 2.0 Flash",
+        "Vertex AI",
+        "VirusTotal"
+      ]
     },
     {
-      "id": "project-9",
-      "name": "FinTrack AI",
-      "category": "Website",
-      "image": "/projects/finatracker.webp",
-      "description": "A progressive web app I built because logging daily expenses by hand got old fast. You can photograph a receipt or send a quick message to its Telegram bot, and Gemini parses the items into Firebase for monthly spending breakdowns.",
-      "githubUrl": "https://github.com/danyprastya/Fintrack-AI",
-      "websiteUrl": "https://fintrack-ai.vercel.app",
+      "id": "verity-phantom",
+      "name": "Verity (Phantom)",
+      "category": "AI & Agents",
+      "year": "2026",
+      "summary": "Multi-source job intelligence agent that flags ghost job postings",
+      "image": "/projects/verity.webp",
+      "width": 1600,
+      "height": 1000,
+      "description": "Web app that helps job seekers tell active openings apart from ghost listings using plain-English search queries. Runs four Bright Data scrapers in parallel across Indeed, LinkedIn, Glassdoor, and news results, calculates a 0 to 100 Hiring Reality Score from five weighted signals, and streams cited reasoning from Llama 3.3 via Groq over Server-Sent Events.",
+      "githubUrl": "https://github.com/danyprastya/phantom-lablab",
+      "websiteUrl": "https://phantom-lablab.vercel.app/",
       "technologies": [
         "Next.js",
         "TypeScript",
+        "Bright Data",
+        "Groq (Llama 3.3)",
         "Tailwind CSS",
-        "Firebase",
-        "Gemini AI",
-        "PWA"
+        "SSE"
+      ]
+    },
+    {
+      "id": "traverent-bandung",
+      "name": "Traverent Bandung",
+      "category": "Web Platform",
+      "year": "2026",
+      "summary": "SEO motorbike rental platform with WhatsApp booking flow",
+      "image": "/projects/traverent.webp",
+      "width": 1600,
+      "height": 1000,
+      "description": "Production web app for a motorbike rental service in Bandung (sewamotordibandung.com). Built with Next.js App Router, bilingual ID/EN support, an interactive scooter and schedule picker that pre-fills WhatsApp bookings with unit and pricing details, static blog pages, and AutoRental Schema.org structured data.",
+      "githubUrl": "https://github.com/danyprastya/traverent-landing-page",
+      "websiteUrl": "https://sewamotordibandung.com/",
+      "technologies": [
+        "Next.js",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "JSON-LD SEO"
       ]
     }
   ],
-  "categories": ["All", "Website", "IoT"]
+  "categories": ["All", "Web Platform", "AI & Agents"]
 }

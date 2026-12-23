@@ -1,53 +1,35 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import { motion } from "motion/react";
-import { Download } from "lucide-react";
+import { Download, ArrowDownRight } from "lucide-react";
 import socialData from "@/data/social.json";
 
-const AnimatedCounter = ({
-  end,
-  suffix = "",
-  duration = 1600,
-  startDelay = 0,
-}: {
-  end: number;
-  suffix?: string;
-  duration?: number;
-  startDelay?: number;
-}) => {
-  const [count, setCount] = useState(0);
-  const hasStartedRef = useRef(false);
-  const animationRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (hasStartedRef.current) return;
-    const startAnimation = () => {
-      hasStartedRef.current = true;
-      let startTimestamp: number | undefined;
-      const step = (timestamp: number) => {
-        if (!startTimestamp) startTimestamp = timestamp;
-        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-        setCount(Math.floor(easeOutQuart * end));
-        if (progress < 1) animationRef.current = requestAnimationFrame(step);
-      };
-      animationRef.current = requestAnimationFrame(step);
-    };
-    const timeoutId = setTimeout(startAnimation, startDelay);
-    return () => {
-      clearTimeout(timeoutId);
-      if (animationRef.current) cancelAnimationFrame(animationRef.current);
-    };
-  }, [duration, end, startDelay]);
-
-  return (
-    <span>
-      {count}
-      {suffix}
-    </span>
-  );
-};
+const ledgerMetrics = [
+  {
+    index: "01",
+    value: "6+",
+    label: "Shipped builds",
+    detail: "Client platforms, dashboards & AI tools",
+  },
+  {
+    index: "02",
+    value: "2+ yrs",
+    label: "In production",
+    detail: "Tourism, construction & retail apps",
+  },
+  {
+    index: "03",
+    value: "Full-stack",
+    label: "Single point of contact",
+    detail: "Database, backend APIs & UI",
+  },
+  {
+    index: "04",
+    value: "< 24h",
+    label: "Direct response",
+    detail: "Based in Bandung, Indonesia · UTC+7",
+  },
+];
 
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {
@@ -57,149 +39,117 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative flex items-center justify-center min-h-screen"
+      aria-label="Introduction"
+      className="relative pt-24 sm:pt-28 lg:pt-32 pb-16 sm:pb-20 lg:pb-24 px-5 sm:px-8 md:px-12 lg:px-12 xl:px-14 border-b border-border/60"
     >
-      {/* Ambient bg — contained overflow so text zoom never clips */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-1/3 left-1/4 w-[32rem] h-[32rem] rounded-full bg-primary/[0.04] blur-[160px]" />
-        <div className="absolute bottom-1/4 right-1/3 w-[24rem] h-[24rem] rounded-full bg-primary/[0.03] blur-[140px]" />
-      </div>
+      <div className="container-custom">
+        {/* Top editorial metadata strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-wrap items-center justify-between gap-3 pb-6 sm:pb-8 border-b border-border/50"
+        >
+          <span className="font-mono-meta text-xs text-muted-foreground">
+            FULL-STACK WEB DEVELOPER / INDONESIA
+          </span>
+        </motion.div>
 
-      <div className="relative z-10 container-custom section-padding text-center max-w-4xl mx-auto">
-        <div className="space-y-8">
-          {/* Availability status — real state, static dot (no endless ping loop) */}
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="flex justify-center"
-          >
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md border border-border bg-secondary/40 text-sm text-secondary-foreground">
-              <span
-                className="inline-flex rounded-full h-2 w-2 bg-emerald-500 flex-shrink-0"
-                aria-hidden="true"
-              />
-              <span>{socialData.personal.availability}</span>
-            </div>
-          </motion.div>
+        {/* Split-alignment editorial statement */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="py-10 sm:py-14 lg:py-16"
+        >
+          <h1 className="font-display font-semibold tracking-[-0.035em] leading-[1.03] text-[2.35rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6rem]">
+            <span className="block text-foreground">
+              I deliver web applications
+            </span>
+            <span className="block text-primary sm:pl-12 md:pl-24 lg:pl-36">
+              that look sharp &amp; stay fast
+            </span>
+            <span className="block text-foreground">
+              after launch day.
+            </span>
+          </h1>
+        </motion.div>
 
-          {/* Headline */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.5 }}
-            className="space-y-5"
-          >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.2]">
-              <span className="text-foreground">I build software that holds up</span>
-              <br />
-              <span className="text-primary">in production.</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              I&apos;m Dany Prastya, a software engineer in Indonesia. I work across
-              the stack on web applications, backend APIs, and automated workflows,
-              taking systems from early schema design through deployment.
+        {/* Asymmetric 12-column editorial spread: Intro + Proof Ledger */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.16, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-8 sm:pt-10 border-t border-border/60 items-start"
+        >
+          {/* Left column: human voice + primary actions */}
+          <div className="lg:col-span-5 space-y-7">
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-[54ch]">
+              I&apos;m <strong className="font-medium text-foreground">Dany Prastya</strong>, a web
+              developer based in Bandung. I design and build custom web apps,
+              operational dashboards, and automated workflows, taking care of
+              both the backend logic and the interface your users interact with.
             </p>
-          </motion.div>
 
-          {/* Stats — 2x2 on mobile, single row on sm+ */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-sm sm:max-w-2xl mx-auto pt-2"
-          >
-            {[
-              { end: 10, suffix: "+", label: "Production builds" },
-              { end: 2, suffix: "+", label: "Years in engineering" },
-              { end: 15, suffix: "+", label: "Core stack tools" },
-              { end: 24, suffix: "h", label: "Typical reply time" },
-            ].map((stat, i) => (
-              <div key={stat.label} className="flex flex-col items-center">
-                <span className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums">
-                  <AnimatedCounter
-                    end={stat.end}
-                    suffix={stat.suffix}
-                    duration={1600}
-                    startDelay={300 + i * 90}
-                  />
-                </span>
-                <span className="text-xs sm:text-sm text-muted-foreground mt-1 text-center leading-tight">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </motion.div>
-
-          {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.4 }}
-            className="flex flex-col items-center gap-3 pt-1"
-          >
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto justify-center">
+            <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => scrollToSection("projects")}
-                className="btn-primary inline-flex items-center justify-center gap-2 w-full sm:w-auto text-base"
+                className="btn-primary inline-flex items-center justify-center gap-2 text-sm sm:text-base"
               >
-                See shipped work
+                <span>Explore selected work</span>
+                <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
               </button>
+
               <button
                 type="button"
                 onClick={() => scrollToSection("contact")}
-                className="btn-secondary inline-flex items-center justify-center gap-2 w-full sm:w-auto text-base"
+                className="btn-secondary inline-flex items-center justify-center text-sm sm:text-base"
               >
-                Discuss a project
+                Get in touch
               </button>
+{/* 
+              <a
+                href={socialData.personal.resume}
+                download
+                className="min-h-[46px] px-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
+                <span>CV (PDF)</span>
+              </a> */}
             </div>
+          </div>
 
-            <a
-              href={socialData.personal.resume}
-              download
-              className="min-h-[44px] px-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Download className="w-4 h-4" aria-hidden="true" />
-              Download CV (PDF)
-            </a>
-          </motion.div>
-        </div>
+          {/* Right column: architectural 2x2 proof grid */}
+          <div className="lg:col-span-7 lg:pl-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-border/60">
+              {ledgerMetrics.map((item) => (
+                <div
+                  key={item.index}
+                  className="p-5 sm:p-6 border-r border-b border-border/60 bg-card/40 flex flex-col justify-between gap-3"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono-meta text-xs text-muted-foreground">
+                      {item.index}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {item.label}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="font-display text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+                      {item.value}
+                    </p>
+                    <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
-
-      {/* Scroll cue — static (no endless loop), AA contrast, >=44px tap target */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2"
-      >
-        <button
-          type="button"
-          onClick={() => scrollToSection("about")}
-          className="min-h-[44px] min-w-[44px] px-3 flex flex-col items-center justify-center gap-1 text-muted-foreground hover:text-foreground transition-colors rounded-md"
-          aria-label="Scroll to About section"
-        >
-          <span className="text-xs">About</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            className="text-current"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 6L8 10L12 6"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
-      </motion.div>
     </section>
   );
 };

@@ -2,15 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Home, User, Layers, Briefcase, Mail } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import socialData from "@/data/social.json";
 
 const navItems = [
-  { id: "hero", label: "Home", icon: Home },
-  { id: "about", label: "About", icon: User },
-  { id: "services", label: "Services", icon: Layers },
-  { id: "projects", label: "Work", icon: Briefcase },
-  { id: "contact", label: "Contact", icon: Mail },
+  { id: "projects", index: "01", label: "Work" },
+  { id: "services", index: "02", label: "Services" },
+  { id: "about", index: "03", label: "About" },
+  { id: "contact", index: "04", label: "Contact" },
 ];
 
 const MobileNavigation = () => {
@@ -18,12 +18,12 @@ const MobileNavigation = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll and listen for Escape key when menu is open (R-26, R-32)
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
     if (!isOpen) return;
@@ -42,45 +42,46 @@ const MobileNavigation = () => {
     setIsOpen(false);
     setTimeout(() => {
       document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-    }, 250);
+    }, 220);
   };
 
   return (
     <div className="lg:hidden">
-      {/* Sticky top bar */}
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-2 transition-all duration-300",
+          "fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 sm:px-8 h-16 transition-colors duration-200",
           scrolled
-            ? "bg-background/95 backdrop-blur-md border-b border-border/50"
-            : "bg-transparent"
+            ? "bg-background/95 backdrop-blur-md border-b border-border/60"
+            : "bg-background/80 border-b border-border/30"
         )}
       >
         <button
           type="button"
           onClick={() => scrollToSection("hero")}
-          className="min-h-[44px] px-1 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground tracking-wide"
+          className="min-h-[44px] inline-flex items-center gap-2 font-display text-sm font-semibold text-foreground"
           aria-label="Scroll to top"
         >
-          <span>DP</span>
-          <span className="text-muted-foreground font-normal text-xs">
-            / Software Engineer
-          </span>
+          <span>Dany Prastya</span>
+          <span
+            className="h-2 w-2 rounded-full bg-emerald-500 flex-shrink-0"
+            aria-hidden="true"
+          />
         </button>
 
+        {/* Labeled menu button — never a bare hamburger (antislop-layoutmobile) */}
         <button
           type="button"
           onClick={() => setIsOpen(true)}
           aria-expanded={isOpen}
           aria-controls="mobile-nav-drawer"
-          className="w-11 h-11 flex items-center justify-center rounded-lg border border-transparent text-foreground hover:bg-secondary/60 transition-colors"
+          className="min-h-[44px] px-3.5 inline-flex items-center gap-2 rounded-md border border-input text-xs font-medium text-foreground hover:bg-secondary/70 transition-colors"
           aria-label="Open navigation menu"
         >
-          <Menu className="w-5 h-5" aria-hidden="true" />
+          <span>Menu</span>
+          <Menu className="w-4 h-4" aria-hidden="true" />
         </button>
       </header>
 
-      {/* Slide-in overlay menu */}
       <AnimatePresence>
         {isOpen && (
           <>
@@ -89,7 +90,7 @@ const MobileNavigation = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+              className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm"
               onClick={() => setIsOpen(false)}
             />
 
@@ -101,45 +102,72 @@ const MobileNavigation = () => {
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-72 bg-card border-l border-border/50 flex flex-col"
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-xs bg-card border-l border-border flex flex-col justify-between"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-border/40">
-                <div>
-                  <p className="text-sm font-semibold text-foreground">Dany Prastya</p>
-                  <p className="text-xs text-muted-foreground">Software Engineer</p>
+              <div>
+                <div className="flex items-center justify-between px-6 h-16 border-b border-border/60">
+                  <span className="font-mono-meta text-xs text-muted-foreground">
+                    INDEX // 2026
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    className="min-h-[44px] px-3 inline-flex items-center gap-1.5 rounded-md border border-input text-xs font-medium text-foreground hover:bg-secondary/60 transition-colors"
+                    aria-label="Close navigation menu"
+                  >
+                    <span>Close</span>
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  className="w-11 h-11 flex items-center justify-center rounded-lg border border-input text-foreground hover:bg-secondary/60 transition-colors"
-                  aria-label="Close navigation menu"
-                >
-                  <X className="w-4 h-4" aria-hidden="true" />
-                </button>
+
+                <nav aria-label="Mobile navigation" className="px-6 py-6 divide-y divide-border/40">
+                  {navItems.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => scrollToSection(item.id)}
+                      className="w-full min-h-[56px] flex items-baseline justify-between py-3 text-left group"
+                    >
+                      <span className="font-display text-2xl font-medium text-foreground group-hover:text-primary transition-colors">
+                        {item.label}
+                      </span>
+                      <span className="font-mono-meta text-xs text-muted-foreground group-hover:text-primary transition-colors">
+                        {item.index}
+                      </span>
+                    </button>
+                  ))}
+                </nav>
               </div>
 
-              <nav aria-label="Mobile navigation" className="flex-1 px-4 py-6 space-y-1">
-                {navItems.map((item, i) => (
-                  <motion.button
-                    key={item.id}
-                    type="button"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.04, duration: 0.22 }}
-                    onClick={() => scrollToSection(item.id)}
-                    className="w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+              <div className="px-6 py-6 border-t border-border/60 space-y-4">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span
+                    className="h-2 w-2 rounded-full bg-emerald-500 flex-shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{socialData.personal.availability} · UTC+7</span>
+                </div>
+                <div className="flex items-center gap-4 text-xs font-medium">
+                  <a
+                    href={socialData.social.github.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] inline-flex items-center gap-1 text-foreground hover:text-primary transition-colors"
                   >
-                    <item.icon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-                    {item.label}
-                  </motion.button>
-                ))}
-              </nav>
-
-              <div className="px-6 py-5 border-t border-border/40">
-                <p className="text-xs text-muted-foreground">
-                  Available for engineering work · UTC+7
-                </p>
+                    GitHub
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={socialData.social.linkedin.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] inline-flex items-center gap-1 text-foreground hover:text-primary transition-colors"
+                  >
+                    LinkedIn
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </motion.div>
           </>

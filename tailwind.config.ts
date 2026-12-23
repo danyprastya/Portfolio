@@ -11,15 +11,23 @@ const config: Config = {
   	extend: {
   		fontFamily: {
   			sans: [
-  				'var(--font-inter)',
+  				'var(--font-body)',
+  				'Segoe UI',
   				'system-ui',
+  				'-apple-system',
   				'sans-serif'
   			],
   			heading: [
-  				'var(--font-plus-jakarta)',
-  				'var(--font-inter)',
+  				'var(--font-display)',
+  				'var(--font-body)',
   				'system-ui',
   				'sans-serif'
+  			],
+  			mono: [
+  				'var(--font-mono)',
+  				'ui-monospace',
+  				'SFMono-Regular',
+  				'monospace'
   			]
   		},
   		colors: {

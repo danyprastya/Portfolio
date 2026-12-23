@@ -1,71 +1,11 @@
 "use client";
 
 import { motion } from "motion/react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import skillData from "@/data/skills.json";
-import { GitHubHeatmap } from "../ui/GitHubHeatmap";
-import { ProfileCard } from "@/components/about/ProfileCard";
+import socialJson from "@/data/social.json";
 import { TechStackCard } from "@/components/about/TechStackCard";
-import { SocialCard } from "@/components/about/SocialCard";
-import { AchievementsCard } from "@/components/about/AchievementsCard";
-import { Github, Linkedin } from "lucide-react";
-
-const profileData = {
-  imageUrl: "/profile_pic.png",
-  title: "Dany Prastya",
-  description: (
-    <>
-      I&apos;ve spent the past two years building production software for
-      companies in tourism, construction, and retail, alongside my Informatics
-      Engineering studies at ITENAS Bandung. Most of my work starts with a messy
-      operational bottleneck: equipment rentals tracked on spreadsheets, manual
-      customer check-ins, or scattered sensor readings. I prefer writing
-      straightforward, typed code over clever abstractions so the system stays
-      easy to maintain months later.
-    </>
-  ),
-  role: ["Software Engineer"],
-};
-
-const socialData = {
-  contacts: {
-    whatsapp: "+6285258421749",
-    email: "danyprastyaalhakim@gmail.com",
-  },
-  socials: [
-    {
-      name: "GitHub",
-      url: "https://github.com/danyprastya",
-      icon: Github,
-      color: "hover:bg-secondary hover:text-foreground",
-    },
-    {
-      name: "LinkedIn",
-      url: "https://www.linkedin.com/in/danyprastya/",
-      icon: Linkedin,
-      color: "hover:bg-blue-600 hover:text-white",
-    },
-  ],
-  availability: {
-    status: "available" as const,
-    location: "Indonesia",
-    timezone: "UTC+7",
-  },
-};
-
-const achievementsData = {
-  stats: [
-    { label: "Production Systems", value: 10, suffix: "+" },
-    { label: "Years in Engineering", value: 2, suffix: "+" },
-    { label: "Stack & Tooling", value: 15, suffix: "+" },
-    { label: "Response Window", value: 24, suffix: "h" },
-  ],
-  highlights: [
-    "Full-stack web apps and internal dashboards running in production",
-    "ESP32 firmware and MQTT dashboards for live environmental telemetry",
-    "OCR, LLM extraction, and webhook pipelines replacing manual data entry",
-    "Async engineering collaboration with teams across timezones",
-  ],
-};
+import EmailDialog from "@/components/ui/email-button";
 
 const techStackData = Object.entries(skillData.techStack).map(
   ([category, items]) => ({
@@ -78,60 +18,157 @@ const techStackData = Object.entries(skillData.techStack).map(
 );
 
 export default function About() {
+  const handleWhatsApp = () => {
+    const message = encodeURIComponent(
+      "Hi Dany, I saw your portfolio and wanted to chat about a project."
+    );
+    window.open(
+      `https://wa.me/${socialJson.contact.whatsapp.number.replace(/^0/, "62")}?text=${message}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
   return (
-    <section id="about" className="section-padding">
-      <div className="container-custom">
-        {/* Section header */}
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="section-padding border-b border-border/60 scroll-mt-16"
+    >
+      <div className="container-custom space-y-16">
+        {/* Top Editorial Spread — 100% photo-free */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left 7 cols: Lead statement + narrative */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7 space-y-6"
+          >
+            <span className="font-mono-meta text-xs text-primary block">
+              04 / ABOUT
+            </span>
+            <h2
+              id="about-heading"
+              className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground tracking-tight leading-[1.2] max-w-[34ch]"
+            >
+              I like taking messy operational workflows and turning them into
+              calm, reliable web software.
+            </h2>
+
+            <div className="space-y-4 text-base text-muted-foreground leading-relaxed max-w-[64ch]">
+              <p>
+                Over the past two years, I&apos;ve built and launched web
+                applications for companies in tourism, heavy-equipment rental,
+                structural consulting, and local retail while completing my
+                Informatics degree at ITENAS Bandung.
+              </p>
+              <p>
+                Most projects reach my desk when spreadsheets and manual chat
+                logs stop scaling: tracking rented gear on site, checking
+                visitors in quickly, parsing receipts automatically, or reading
+                live water-quality sensors over MQTT. I keep codebases typed,
+                straightforward, and easy to hand over or extend months down the
+                road.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Right 5 cols: Structured Metadata Ledger */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.08, duration: 0.45 }}
+            className="lg:col-span-5 border border-border/70 rounded-lg bg-card/50 divide-y divide-border/60"
+          >
+            <div className="px-5 py-4 flex items-center justify-between gap-4">
+              <span className="font-mono-meta text-xs text-muted-foreground">
+                STATUS
+              </span>
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
+                <span
+                  className="h-2 w-2 rounded-full bg-emerald-500 flex-shrink-0"
+                  aria-hidden="true"
+                />
+                Available for work
+              </span>
+            </div>
+
+            <div className="px-5 py-4 flex items-center justify-between gap-4">
+              <span className="font-mono-meta text-xs text-muted-foreground">
+                BASE
+              </span>
+              <span className="text-sm text-foreground">
+                Bandung, Indonesia (UTC+7)
+              </span>
+            </div>
+
+            <div className="px-5 py-4 flex items-center justify-between gap-4">
+              <span className="font-mono-meta text-xs text-muted-foreground">
+                ROLE
+              </span>
+              <span className="text-sm text-foreground text-right">
+                Freelance Web Developer · 2025 – Now
+              </span>
+            </div>
+
+            <div className="px-5 py-4 flex items-center justify-between gap-4">
+              <span className="font-mono-meta text-xs text-muted-foreground">
+                EDUCATION
+              </span>
+              <span className="text-sm text-foreground text-right">
+                Informatics · ITENAS Bandung
+              </span>
+            </div>
+
+            {/* Direct links & quick actions */}
+            <div className="px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleWhatsApp}
+                  aria-label="Chat on WhatsApp"
+                  className="w-12 h-12 rounded-xl bg-secondary/60 text-foreground hover:bg-emerald-700 hover:text-white border border-input flex items-center justify-center transition-colors"
+                >
+                  <Phone className="w-5 h-5" aria-hidden="true" />
+                </button>
+                <EmailDialog email={socialJson.personal.email} />
+              </div>
+
+              <div className="flex items-center gap-4 text-sm font-medium">
+                <a
+                  href={socialJson.social.github.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] inline-flex items-center gap-1 text-foreground hover:text-primary transition-colors"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={socialJson.social.linkedin.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] inline-flex items-center gap-1 text-foreground hover:text-primary transition-colors"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Middle: Consolidated Architectural Toolkit Matrix */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-12"
+          transition={{ duration: 0.45 }}
         >
-          <h2 className="heading-lg text-foreground">About</h2>
-          <p className="body-base mt-2 max-w-xl">
-            Where I work, what I use day to day, and the kinds of engineering
-            problems I usually take on.
-          </p>
-        </motion.div>
-
-        {/* Two-column on tablet+, stacked on mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-16">
-          {/* Left: Profile + Social */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="space-y-6 md:space-y-8"
-          >
-            <ProfileCard profile={profileData} />
-            <SocialCard social={socialData} />
-          </motion.div>
-
-          {/* Right: Tech Stack + Engineering Highlights */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="space-y-6 md:space-y-8"
-          >
-            <TechStackCard techStack={techStackData} />
-            <AchievementsCard achievements={achievementsData} />
-          </motion.div>
-        </div>
-
-        {/* GitHub heatmap — full width below both columns */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-12"
-        >
-          <GitHubHeatmap />
+          <TechStackCard techStack={techStackData} />
         </motion.div>
       </div>
     </section>

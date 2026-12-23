@@ -1,47 +1,46 @@
 "use client";
 
 import { motion } from "motion/react";
-import { cn } from "@/lib/utils";
 
 const services = [
   {
     number: "01",
-    title: "Full-Stack Web Applications",
+    title: "Custom Web Applications",
     description:
-      "Need more than a static marketing page? I engineer web applications with real business logic behind them: role-based dashboards, booking and inventory systems, payment checkouts, and CMS-backed portals built on Next.js, TypeScript, and PostgreSQL.",
+      "When a template site isn't enough, I build full web applications tailored to how your business operates: booking and rental flows, admin dashboards, customer portals, and CMS-driven sites built on Next.js, TypeScript, and PostgreSQL.",
     deliverables: [
-      "Web apps & client portals",
-      "Operational dashboards",
-      "Database & REST API design",
-      "Auth & Stripe billing flows",
+      "Full-stack web apps & portals",
+      "Admin & operations dashboards",
+      "Booking, checkout & Stripe flows",
+      "Headless CMS setups (Sanity)",
     ],
-    cta: "Scope a web application",
+    cta: "Discuss a web project",
   },
   {
     number: "02",
-    title: "Workflow Automation & Applied AI",
+    title: "Workflow & AI Automation",
     description:
-      "When a team spends hours copying data between spreadsheets, chat apps, and internal tools, I replace that glue work with code. That includes n8n webhook pipelines, OCR and LLM document parsers, Telegram bots, and live telemetry dashboards for connected hardware.",
+      "If your team spends hours copying numbers between chats, PDFs, and spreadsheets, basically all kinds of repetitive work. I connect those tools so the data moves on its own. That includes n8n webhooks, receipt and document OCR, custom Telegram bots, and live IoT sensor dashboards.",
     deliverables: [
-      "n8n & webhook pipelines",
-      "OCR & LLM document extraction",
-      "Custom bots & API integrations",
-      "ESP32 & MQTT sensor dashboards",
+      "n8n & webhook automations",
+      "OCR & Gemini document parsing",
+      "Custom Telegram & chat bots",
+      "Live MQTT & IoT dashboards",
     ],
     cta: "Automate a workflow",
   },
   {
     number: "03",
-    title: "Existing Codebases & Production Support",
+    title: "Codebase Care & Maintenance",
     description:
-      "Not every engagement starts from an empty repository. I step into live applications to track down stubborn bugs, tighten slow database queries or frontend bottlenecks, ship new features, and keep cloud deployments healthy.",
+      "Already have a live site or web app that feels sluggish, buggy, or hard to update? I jump into existing repositories to fix broken flows, speed up slow pages and queries, add new features, and keep deployments stable.",
     deliverables: [
-      "Debugging & codebase cleanup",
-      "Query & load-time tuning",
-      "Incremental feature builds",
-      "Deployment & server upkeep",
+      "Bug fixes & cleanup",
+      "Page speed & query tuning",
+      "New feature rollouts",
+      "Hosting & deployment care",
     ],
-    cta: "Ask about an existing codebase",
+    cta: "Get help with an existing app",
   },
 ];
 
@@ -51,101 +50,98 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="section-padding">
-      <div className="container-custom max-w-5xl">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-16"
-        >
-          <h2 className="heading-lg text-foreground">Engineering services</h2>
-          <p className="body-base mt-2 max-w-xl">
-            Most of my contract and freelance engineering work falls into one of
-            these three areas.
-          </p>
-        </motion.div>
+    <section
+      id="services"
+      aria-labelledby="services-heading"
+      className="section-padding border-b border-border/60 scroll-mt-16"
+    >
+      <div className="container-custom">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left 4 cols: Sticky editorial section intro */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+            <span className="font-mono-meta text-xs text-primary block">
+              02 / WHAT I DO
+            </span>
+            <h2 id="services-heading" className="heading-lg text-foreground">
+              Where I usually step in
+            </h2>
+            <p className="body-base">
+              Three areas where clients typically bring me on. Everything is
+              scoped directly with me, without agency middlemen.
+            </p>
+            <div className="pt-2">
+              <p className="text-sm text-muted-foreground">
+                Need something outside this list?{" "}
+                <button
+                  type="button"
+                  onClick={scrollToContact}
+                  className="min-h-[44px] inline-flex items-center text-foreground underline underline-offset-4 hover:text-primary transition-colors"
+                >
+                  Ask anyway.
+                </button>
+                <br/>PS: As long as it's related to tech stuff
+              </p>
+            </div>
+          </div>
 
-        {/* Alternating layout — number swaps sides on md+ */}
-        <div className="space-y-0">
-          {services.map((service, index) => {
-            const isEven = index % 2 === 1;
-            return (
+          {/* Right 8 cols: Ruled capabilities ledger */}
+          <div className="lg:col-span-8 divide-y divide-border/60 border-t border-b border-border/60">
+            {services.map((service, index) => (
               <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 24 }}
+                key={service.number}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.08, duration: 0.5 }}
-                className={cn(
-                  "flex flex-col md:flex-row items-start gap-8 md:gap-16",
-                  "py-12 border-b border-border/40",
-                  isEven && "md:flex-row-reverse"
-                )}
+                transition={{ delay: index * 0.06, duration: 0.45 }}
+                className="py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-12 gap-6 items-start"
               >
-                {/* Large index number — subdued sage (#536e5d passes 3.34:1 large-text AA) */}
-                <div className="flex-shrink-0 w-16 md:w-24" aria-hidden="true">
-                  <span
-                    className={cn(
-                      "text-6xl md:text-8xl font-bold leading-none select-none tabular-nums text-[#536e5d]",
-                      isEven && "md:text-right block"
-                    )}
-                  >
-                    {service.number}
+                {/* Index */}
+                <div className="sm:col-span-2">
+                  <span className="font-mono-meta text-sm text-primary">
+                    /{service.number}
                   </span>
                 </div>
 
-                {/* Content */}
-                <div className="flex-1 space-y-4">
-                  <h3 className="text-xl sm:text-2xl font-semibold text-foreground">
-                    {service.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-prose">
-                    {service.description}
-                  </p>
-
-                  {/* Deliverable tags */}
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {service.deliverables.map((item) => (
-                      <span
-                        key={item}
-                        className="px-3 py-1 text-xs rounded-md bg-secondary/60 text-secondary-foreground border border-border/50"
-                      >
-                        {item}
-                      </span>
-                    ))}
+                {/* Spec content */}
+                <div className="sm:col-span-10 space-y-6">
+                  <div className="space-y-3">
+                    <h3 className="font-display text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+                      {service.title}
+                    </h3>
+                    <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-[62ch]">
+                      {service.description}
+                    </p>
                   </div>
 
-                  <div className="pt-1">
+                  {/* 2x2 Ruled deliverables grid */}
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {service.deliverables.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded bg-card/70 border border-border/60 text-xs sm:text-sm text-secondary-foreground"
+                      >
+                        <span
+                          className="h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div>
                     <button
                       type="button"
                       onClick={scrollToContact}
-                      className="min-h-[44px] inline-flex items-center text-sm font-medium text-primary hover:text-foreground underline underline-offset-4 decoration-primary/50 hover:decoration-foreground transition-colors"
+                      className="min-h-[44px] inline-flex items-center text-sm font-medium text-primary hover:text-foreground underline underline-offset-4 decoration-primary/60 hover:decoration-foreground transition-colors"
                     >
                       {service.cta}
                     </button>
                   </div>
                 </div>
               </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Footer note */}
-        <div className="mt-12">
-          <p className="text-sm text-muted-foreground">
-            Working on a technical problem that doesn&apos;t neatly fit above?{" "}
-            <button
-              type="button"
-              onClick={scrollToContact}
-              className="min-h-[44px] inline-flex items-center text-foreground underline underline-offset-4 hover:text-primary transition-colors"
-            >
-              Send over the details.
-            </button>{" "}
-            If I&apos;m not the right engineer for it, I&apos;ll tell you upfront.
-          </p>
+            ))}
+          </div>
         </div>
       </div>
     </section>

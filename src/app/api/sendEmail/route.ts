@@ -1,156 +1,192 @@
-import { NextResponse } from "next/server"
-import { Resend } from "resend"
+import { NextResponse } from "next/server";
+import { Resend } from "resend";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 export async function POST(request: Request) {
-  // Check API key
-  if (!process.env.RESEND_API_KEY) {
-    console.error("[Email] RESEND_API_KEY is not set")
-    return NextResponse.json({ 
-      error: "Server configuration error. Please contact the administrator.",
-      details: "Missing RESEND_API_KEY"
-    }, { status: 500 })
+  const apiKey = process.env.RESEND_API_KEY;
+  const receiver = process.env.MAIL_RECEIVER_ADDRESS;
+
+  if (!apiKey || !receiver) {
+    console.error("[Email] Missing required environment variables", {
+      hasResendApiKey: Boolean(apiKey),
+      hasMailReceiver: Boolean(receiver),
+    });
+    return NextResponse.json(
+      {
+        error: "Email service is not configured. Please email me directly.",
+      },
+      { status: 500 }
+    );
   }
 
-  if (!process.env.MAIL_RECEIVER_ADDRESS) {
-    console.error("[Email] MAIL_RECEIVER_ADDRESS is not set")
-    return NextResponse.json({ 
-      error: "Server configuration error. Please contact the administrator.",
-      details: "Missing MAIL_RECEIVER_ADDRESS"
-    }, { status: 500 })
-  }
-
-  const resend = new Resend(process.env.RESEND_API_KEY)
-  
   try {
-    const formData = await request.formData()
+    const formData = await request.formData();
 
-    const name = formData.get("name") as string
-    const email = formData.get("email") as string
-    const subject = formData.get("subject") as string
-    const message = formData.get("message") as string
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const subject = String(formData.get("subject") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
 
-    console.log("[Contact] API received form data:", { name, email, subject, message })
-
-    // Process attachments for Resend format
-    interface ResendAttachment {
-      filename: string
-      content: Buffer
+    if (name.length < 2 || name.length > 50) {
+      return NextResponse.json(
+        { error: "Please enter a name between 2 and 50 characters." },
+        { status: 400 }
+      );
     }
-    
-    const attachments: ResendAttachment[] = []
-    let fileIndex = 0
 
-    while (true) {
-      const file = formData.get(`attachment_${fileIndex}`) as File
-      if (!file) break
+    if (!EMAIL_RE.test(email)) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
 
-      console.log(`[Contact] Processing attachment ${fileIndex}:`, file.name, file.size)
+    if (subject.length < 5 || subject.length > 100) {
+      return NextResponse.json(
+        { error: "Subject must be between 5 and 100 characters." },
+        { status: 400 }
+      );
+    }
 
-      const buffer = await file.arrayBuffer()
+    if (message.length < 10 || message.length > 1000) {
+      return NextResponse.json(
+        { error: "Message must be between 10 and 1000 characters." },
+        { status: 400 }
+      );
+    }
+
+    const attachments: Array<{ filename: string; content: Buffer }> = [];
+    for (let i = 0; i < 5; i++) {
+      const entry = formData.get(`attachment_${i}`);
+      if (!(entry instanceof File) || entry.size === 0) continue;
+      if (entry.size > 10 * 1024 * 1024) {
+        return NextResponse.json(
+          { error: `Attachment "${entry.name}" exceeds the 10MB limit.` },
+          { status: 400 }
+        );
+      }
+      const buffer = await entry.arrayBuffer();
       attachments.push({
-        filename: file.name,
+        filename: entry.name,
         content: Buffer.from(buffer),
-      })
-
-      fileIndex++
+      });
     }
 
-    console.log(`[Contact] Total attachments processed: ${attachments.length}`)
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeSubject = escapeHtml(subject);
+    const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br>");
 
-    const currentDate = new Date().toLocaleDateString('en-US', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZoneName: 'short'
-    })
+    const currentDate = new Date().toLocaleString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Jakarta",
+      timeZoneName: "short",
+    });
 
-    // Admin email template
     const adminEmailHTML = `
       <!DOCTYPE html>
       <html lang="en">
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>New Contact Form Submission</title>
+        <title>New Portfolio Inquiry</title>
       </head>
-      <body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333333; background-color: #f5f5f5; padding: 20px; margin: 0;">
-        <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 40px;">
-          <div style="text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #f0f0f0;">
-            <h1 style="color: #2c3e50; font-size: 24px; font-weight: 600; margin: 0 0 8px 0;">New Contact Form Submission</h1>
-            <p style="color: #666666; font-size: 14px; margin: 0;">You have received a new message from your portfolio website</p>
-          </div>
-          
-          <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #007bff;">
-            <div style="font-weight: 600; color: #495057; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Full Name</div>
-            <div style="color: #212529; font-size: 15px;">${name}</div>
-          </div>
-          
-          <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #007bff;">
-            <div style="font-weight: 600; color: #495057; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Email Address</div>
-            <div style="color: #212529; font-size: 15px;">${email}</div>
-          </div>
-          
-          <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #007bff;">
-            <div style="font-weight: 600; color: #495057; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Subject</div>
-            <div style="color: #212529; font-size: 15px;">${subject}</div>
+      <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #1f2421; background-color: #f4f5f2; padding: 24px; margin: 0;">
+        <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #dfe3dc; border-radius: 8px; padding: 32px;">
+          <h1 style="font-size: 20px; font-weight: 600; margin: 0 0 6px 0; color: #111311;">New Portfolio Message</h1>
+          <p style="font-size: 13px; color: #5c6359; margin: 0 0 24px 0;">Submitted via danyportofolio.vercel.app</p>
+
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
+            <tr>
+              <td style="padding: 8px 0; color: #5c6359; width: 90px;">From</td>
+              <td style="padding: 8px 0; color: #111311; font-weight: 500;">${safeName}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; color: #5c6359;">Reply-To</td>
+              <td style="padding: 8px 0; color: #111311;">${safeEmail}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; color: #5c6359;">Subject</td>
+              <td style="padding: 8px 0; color: #111311; font-weight: 500;">${safeSubject}</td>
+            </tr>
+          </table>
+
+          <div style="padding: 16px; background: #f8f9f7; border: 1px solid #e4e8e1; border-radius: 6px; font-size: 14px; line-height: 1.65; color: #1f2421;">
+            ${safeMessage}
           </div>
 
-          <div style="background: #f8f9fa; border-left: 3px solid #28a745; padding: 20px; border-radius: 4px; margin: 20px 0;">
-            <h3 style="color: #495057; font-size: 14px; font-weight: 600; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 0.5px;">Message Content</h3>
-            <div style="color: #212529; font-size: 15px; line-height: 1.7; white-space: pre-wrap;">${message.replace(/\n/g, '<br>')}</div>
-          </div>
+          ${
+            attachments.length > 0
+              ? `<div style="margin-top: 16px; font-size: 13px; color: #5c6359;">
+                  <strong>Attachments (${attachments.length}):</strong>
+                  <ul style="margin: 6px 0 0 18px; padding: 0;">
+                    ${attachments
+                      .map(
+                        (att) =>
+                          `<li>${escapeHtml(att.filename)} (${(
+                            att.content.length / 1024
+                          ).toFixed(1)} KB)</li>`
+                      )
+                      .join("")}
+                  </ul>
+                </div>`
+              : ""
+          }
 
-          ${attachments.length > 0 ? `
-            <div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #17a2b8;">
-              <div style="font-weight: 600; color: #495057; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">Attachments (${attachments.length} file${attachments.length !== 1 ? 's' : ''})</div>
-              ${attachments.map((att) => `
-                <div style="padding: 8px 0; border-bottom: 1px solid #e9ecef; font-size: 14px; color: #495057;">
-                  📎 ${att.filename} - ${(att.content.length / 1024).toFixed(1)} KB
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-
-          <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #f0f0f0; text-align: center;">
-            <p style="color: #6c757d; font-size: 12px; margin: 0 0 5px 0;">This email was automatically generated by your portfolio contact form.</p>
-            <p style="color: #adb5bd; font-size: 11px; margin: 0;">${currentDate}</p>
-          </div>
+          <p style="margin: 24px 0 0 0; font-size: 12px; color: #757c72;">${currentDate}</p>
         </div>
       </body>
       </html>
-    `
+    `;
 
-    // Send admin notification only (free tier — no domain verified)
-    // reply-to is set to visitor's email so when you hit Reply it goes straight to them
+    const resend = new Resend(apiKey);
     const result = await resend.emails.send({
       from: "onboarding@resend.dev",
-      to: process.env.MAIL_RECEIVER_ADDRESS as string,
+      to: receiver,
       replyTo: email,
-      subject: `New Contact: ${subject} (from ${name})`,
+      subject: `Portfolio Inquiry: ${subject} (from ${name})`,
       html: adminEmailHTML,
-      attachments: attachments.length > 0
-        ? attachments.map((att) => ({ filename: att.filename, content: att.content }))
-        : undefined,
-    })
+      attachments: attachments.length > 0 ? attachments : undefined,
+    });
 
     if (result.error) {
-      console.error("[Contact] Send failed:", result.error)
-      throw new Error(result.error.message)
+      console.error("[Contact] Resend error:", result.error);
+      return NextResponse.json(
+        { error: result.error.message || "Failed to deliver email." },
+        { status: 502 }
+      );
     }
 
-    console.log("[Contact] Email sent:", result.data?.id)
     return NextResponse.json({
       message: "Message sent successfully",
+      id: result.data?.id,
       recipientName: name,
-    })
+    });
   } catch (error) {
-    console.error("[Contact] Error:", error)
+    console.error("[Contact] Unexpected error:", error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Failed to send. Please try again." },
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "Failed to send message. Please try again.",
+      },
       { status: 500 }
-    )
+    );
   }
 }

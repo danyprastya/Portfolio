@@ -2,11 +2,11 @@
   "personal": {
     "name": "Dany Prastya",
     "nickname": "Dany",
-    "title": "Software Engineer",
-    "tagline": "I build software that holds up in production.",
-    "bio": "Software engineer in Indonesia with 2+ years shipping full-stack web applications, backend APIs, automated workflows, and IoT monitoring tools for teams across tourism, construction, and retail.",
-    "location": "Indonesia",
-    "availability": "Available for engineering roles & contracts",
+    "title": "Full-Stack Web Developer",
+    "tagline": "Web applications, internal tools, and workflow automation built to stay fast and maintainable.",
+    "bio": "Web developer based in Indonesia with 2+ years shipping full-stack web applications, operational dashboards, automated workflows, and connected IoT dashboards.",
+    "location": "Bandung, Indonesia",
+    "availability": "Available for work",
     "email": "danyprastyaalhakim@gmail.com",
     "phone": "+62 852-5842-1749",
     "resume": "/resume/CV-Dany_Prastya-Full_Stack_Developer.pdf"
@@ -29,34 +29,34 @@
     "whatsapp": {
       "number": "085258421749",
       "url": "https://wa.me/6285258421749",
-      "message": "Hi Dany, I came across your portfolio and wanted to talk about an engineering project."
+      "message": "Hi Dany, I saw your portfolio and wanted to chat about a project."
     },
     "email": {
       "address": "danyprastyaalhakim@gmail.com",
-      "subject": "Engineering Project Inquiry"
+      "subject": "Project Inquiry"
     }
   },
   "experience": [
     {
-      "title": "Independent Software Engineer",
-      "company": "Contract & Freelance",
+      "title": "Freelance Web Developer",
+      "company": "Independent",
       "period": "2023 - Present",
-      "description": "Designing and shipping full-stack web systems, operational dashboards, and backend pipelines for client teams.",
+      "description": "Building web applications, operational dashboards, and workflow automations for companies across tourism, construction, and retail.",
       "achievements": [
-        "Shipped 10+ production applications across web and connected hardware",
-        "Built booking, inventory, and asset-tracking systems for tourism and construction firms",
-        "Engineered OCR, LLM extraction, and webhook automation pipelines",
-        "Developed ESP32 sensor firmware and MQTT dashboards for water quality monitoring"
+        "10+ live web and IoT projects delivered",
+        "Booking, rental, and inventory platforms for local enterprises",
+        "OCR, Gemini, and webhook automations replacing manual spreadsheet work",
+        "ESP32 sensor dashboards streaming live water-quality readings"
       ]
     }
   ],
   "education": [
     {
-      "degree": "Bachelor of Informatics Engineering",
-      "school": "National Institute of Technology Bandung (ITENAS)",
+      "degree": "B.Sc. in Informatics",
+      "school": "ITENAS Bandung",
       "period": "2022 - Present",
       "status": "In Progress",
-      "description": "Focusing on software architecture, data structures, and distributed systems."
+      "description": "Software development, databases, and computer networks."
     }
   ],
   "testimonials": []

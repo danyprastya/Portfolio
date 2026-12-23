@@ -243,7 +243,7 @@ const EmailDialog = ({ email }: { email: string }) => {
               <Textarea
                 id="dialog-message"
                 {...register("message")}
-                placeholder="Describe what you're building or where you need engineering help..."
+                placeholder="Tell me a bit about what you're building or what you'd like help with..."
                 rows={3}
                 className={cn(
                   "font-sans resize-none text-sm",
